@@ -177,7 +177,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </table>
         </section>
 
-        <ContactBlock t={t} number="3" heading={t.contact.heading} />
+        <ContactBlock lang={lang} t={t} number="3" heading={t.contact.heading} />
       </main>
 
       <SiteFooter t={t} />

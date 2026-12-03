@@ -32,20 +32,20 @@ A junior full stack developer whose work shows three things together:
 ## Capabilities and Constraints
 
 - Existing Next.js 16 app on Vercel (`jose-zapata-portfolio.vercel.app`): home with About, Projects, Stack and Contact, plus one case-study page per project.
-- **Bilingual:** the site must work in Spanish and English. Today it is Spanish only, and the CV exists only in Spanish.
+- **Bilingual:** the site works in Spanish (`/es`) and English (`/en`), each linking the CV in its own language.
 - **Level and availability:** Systems Engineering student at UNICIT (expected graduation December 2028), junior, open to full-time or part-time remote work depending on the role. English B2. Based in Managua, Nicaragua (UTC−6).
 - **Undecided:** the order of the four cases, and whether live demos are linked for Lumora and HAVEN.
 
 ## Evidence on Hand
 
 - **Case studies** in `src/data/projects.ts` and `src/data/projectDetails.ts`:
-  - **ViajesPro:** travel booking with agent certification; ASP.NET Core, SQL Server, JWT; live demo; repositories under teammates' accounts. Six screenshots in `public/images/projects/viajespro/`.
-  - **Pet Adopt:** pet adoption with roles, JWT and API Key; ASP.NET Core, React, React Query; live demo; own repositories. Only one screenshot.
+  - **ViajesPro:** travel booking with agent certification; ASP.NET Core, SQL Server, JWT; live demo; repositories under teammates' accounts. Team of 4: by commit history, he implemented agent certification, travel itineraries, and refunds and rescheduling with notifications in the API; a teammate built the API foundation, authentication and models, and two others the frontend. Six screenshots in `public/images/projects/viajespro/`.
+  - **Pet Adopt:** pet adoption with roles, JWT and API Key; ASP.NET Core, React, React Query; live demo; repositories under his account. Team of 2: by commit history, he set up the backend and frontend base with the API connection; his teammate built most models, endpoints and features. Only one screenshot.
   - **Lumora Health Staff:** hackathon, team of 3; he built the Health Staff module alone, backend and frontend (FastAPI, PostgreSQL, Expo). Screenshots taken in preview mode with fictional data.
   - **HAVEN:** NASA Space Apps 2026, team CODA; he built the health countermeasures end to end (91 of 146 commits). Screenshots from the repository's `docs/screenshots`.
 - **Unused technical material** already in `projectDetails.ts`: API endpoints, database models, technical challenges, system design and metrics for ViajesPro and Pet Adopt.
-- **CV:** `public/cv.pdf`, Spanish, includes his phone number.
-- **Absent, must not be invented:** work experience at companies, testimonials, metrics of real usage, an English CV, and team size and roles for ViajesPro and Pet Adopt.
+- **CV:** `public/cv.pdf` (Spanish) and `public/cv-en.pdf` (English); both include his phone number.
+- **Absent, must not be invented:** work experience at companies, testimonials, metrics of real usage, and domain decisions for ViajesPro and Pet Adopt beyond what the repositories show.
 
 ## Product Principles
 

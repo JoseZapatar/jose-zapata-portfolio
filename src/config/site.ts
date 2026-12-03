@@ -7,7 +7,7 @@ export const siteConfig = {
   email: "joseangelzapatarosales@gmail.com",
   github: "https://github.com/JoseZapatar",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "",
-  resume: "/cv.pdf",
+  resume: { es: "/cv.pdf", en: "/cv-en.pdf" },
   keywords: [
     "José Zapata",
     "desarrollador full stack junior",

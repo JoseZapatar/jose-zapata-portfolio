@@ -16,7 +16,7 @@ export const parts: Record<string, Part> = {
       es: "Una agencia sin certificación no puede publicar viajes.",
       en: "An uncertified agency cannot publish trips.",
     },
-    status: { es: "En producción", en: "Live" },
+    status: { es: "En producción · equipo de 4", en: "Live · team of 4" },
   },
   "pet-adopt": {
     number: "JZ-02",
@@ -24,7 +24,7 @@ export const parts: Record<string, Part> = {
       es: "Solo un administrador aprueba o rechaza una solicitud de adopción.",
       en: "Only an administrator can approve or reject an adoption request.",
     },
-    status: { es: "En producción", en: "Live" },
+    status: { es: "En producción · equipo de 2", en: "Live · team of 2" },
   },
   lumora: {
     number: "JZ-03",

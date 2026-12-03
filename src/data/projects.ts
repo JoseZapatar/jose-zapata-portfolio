@@ -40,7 +40,7 @@ export const projects: Project[] = [
       result: "La regla permanece activa aunque cambie el frontend o se agregue una aplicación móvil.",
     },
     role:
-      "Diseñé y desarrollé las APIs REST con ASP.NET Core, implementé autenticación JWT, autorización por roles y validaciones para agentes certificados, diseñé la base de datos en SQL Server e integré el frontend con la API.",
+      "En un equipo de 4, implementé en la API con ASP.NET Core la certificación de agentes, los itinerarios de viaje y los reembolsos y reagendaciones con notificaciones. Un compañero construyó la base de la API, la autenticación y los modelos, y otros dos, el frontend.",
     technologies: [
       "ASP.NET Core",
       "Next.js",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       result: "El flujo de adopción quedó más claro para usuarios y administradores.",
     },
     role:
-      "Desarrollé las APIs REST y el flujo de solicitudes de adopción con aprobación administrativa, implementé autenticación JWT, roles y protección con API Key, e integré React Query para consumir la API.",
+      "En un equipo de 2, creé la base del backend con ASP.NET Core y la del frontend con React, con su conexión a la API. Mi compañero desarrolló la mayoría de los modelos, endpoints y funciones.",
     technologies: [
       "ASP.NET Core",
       "React",

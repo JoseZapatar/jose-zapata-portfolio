@@ -233,7 +233,7 @@ const en: Dictionary = {
     github: "GitHub",
     linkedin: "LinkedIn",
     cv: "CV",
-    cvMeta: "PDF · 77 KB · in Spanish",
+    cvMeta: "PDF · 75 KB · in English",
     download: "Download",
     open: "Open",
   },
