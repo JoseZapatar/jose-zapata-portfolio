@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: José Zapata, Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff5a1f",
+        "tonalRamp": [
+          "#3d1405",
+          "#6e2309",
+          "#a8340d",
+          "#e64a12",
+          "#ff5a1f",
+          "#ff8a5c",
+          "#ffbfa3",
+          "#ffe9df"
+        ]
+      },
+      "signal-press": {
+        "role": "primary",
+        "displayName": "Signal Press",
+        "canonical": "#e64a12",
+        "tonalRamp": [
+          "#3d1405",
+          "#6e2309",
+          "#a8340d",
+          "#e64a12",
+          "#ff5a1f",
+          "#ff8a5c",
+          "#ffbfa3",
+          "#ffe9df"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Technical Paper",
+        "canonical": "#f6f6f2",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "paper-fill": {
+        "role": "neutral",
+        "displayName": "Header Fill Grey",
+        "canonical": "#e8e8e2",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#3b3b38",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "#5a5a55",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "#b9b9b1",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#b9b9b1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      },
+      "ink-reverse-note": {
+        "role": "neutral",
+        "displayName": "Reverse Note Grey",
+        "canonical": "#c9c9c1",
+        "tonalRamp": [
+          "#111111",
+          "#2a2a28",
+          "#3b3b38",
+          "#5a5a55",
+          "#8f8f88",
+          "#c9c9c1",
+          "#e8e8e2",
+          "#f6f6f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the home title block; Archivo 125% width."
+      },
+      "display-case": {
+        "displayName": "Display Case",
+        "purpose": "Project name on case pages and the 404 title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Numbered block titles on a 2px ink rule, mono section number first."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Role line inside the h1, in Graphite."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Feature, entry and project-row titles; header name."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Title-block summary."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and captions at a 38rem measure; tabular numerals."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Ruled and spec table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column headers on the grey header fill and the Contents label on case pages; condensed 87.5%."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Part and section numbers, addresses, paths, identifiers."
+      },
+      "mono-ref": {
+        "displayName": "Mono Ref",
+        "purpose": "Sheet reference and section number in the reference strip."
+      }
+    },
+    "strokes": [
+      {
+        "name": "hairline",
+        "value": "1px solid #b9b9b1",
+        "purpose": "Row dividers, cell separators, entry dividers."
+      },
+      {
+        "name": "rule",
+        "value": "2px solid #111111",
+        "purpose": "Opens tables, underlines block titles and the reference strip."
+      },
+      {
+        "name": "rule-heavy",
+        "value": "6px solid #111111",
+        "purpose": "Closes the title block and opens the footer."
+      },
+      {
+        "name": "frame",
+        "value": "1px solid #111111",
+        "purpose": "Image frames, part-reference chips, table header underline."
+      },
+      {
+        "name": "arrow",
+        "value": "1.5px currentColor, square caps, 14px box",
+        "purpose": "The one authored arrow (left for back, out for external links)."
+      }
+    ],
+    "shadows": [],
+    "motion": [
+      {
+        "name": "action-press",
+        "value": "background-color 160ms ease-out",
+        "purpose": "Signal action hover."
+      },
+      {
+        "name": "ink-press",
+        "value": "background-color 160ms ease-out",
+        "purpose": "Ink action hover to Graphite."
+      },
+      {
+        "name": "row-invert",
+        "value": "background-color 140ms ease-out, color 140ms ease-out",
+        "purpose": "Row link inversion to ink."
+      },
+      {
+        "name": "strip-in",
+        "value": "clip-path inset(0 0 0 100%) to inset(0) over 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reference strip section label wipe; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Anchor scrolling; only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-columns",
+        "value": "900px"
+      },
+      {
+        "name": "stack-records",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signal Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The CV download and contact action. The only orange on the page.",
+      "html": "<a class=\"ds-action\" href=\"#\">Descargar CV</a>",
+      "css": ".ds-action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.1rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action:hover { background: var(--signal-press, #e64a12); } .ds-action:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Signal Action, Small",
+      "kind": "button",
+      "refersTo": "button-primary-small",
+      "description": "Compact action in the contact table: copy email, download CV.",
+      "html": "<button type=\"button\" class=\"ds-action-sm\">Copiar</button>",
+      "css": ".ds-action-sm { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 0.35rem 0.85rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action-sm:hover { background: var(--signal-press, #e64a12); } .ds-action-sm:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Action",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action that is not the CV or contact, e.g. the 404's way back to the sheet. Ink slab, Graphite on hover.",
+      "html": "<a class=\"ds-action-ink\" href=\"#\">Volver a la hoja de datos</a>",
+      "css": ".ds-action-ink { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.1rem; background: var(--ink, #111111); color: var(--paper, #f6f6f2); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action-ink:hover { background: var(--ink-2, #3b3b38); } .ds-action-ink:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Out Link and Back Link",
+      "kind": "custom",
+      "description": "External links carry the authored out arrow; the case-page back link carries the left arrow. One 1.5 stroke, inherits text color.",
+      "html": "<p class=\"ds-links\"><a class=\"ds-back\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\" class=\"ds-arrow\"><path d=\"M13 7H2M6.5 2.5 2 7l4.5 4.5\"/></svg> Tabla de partes</a><br><a class=\"ds-out\" href=\"#\">Repositorio (GitHub) <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\" class=\"ds-arrow\"><path d=\"M4 10 11 3M5 3h6v6\"/></svg></a></p>",
+      "css": ".ds-links { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); color: var(--ink, #111111); line-height: 2; } .ds-links a { color: inherit; } .ds-arrow { display: inline-block; vertical-align: -0.1em; } .ds-out { display: inline-flex; align-items: baseline; gap: 0.35rem; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9375rem; text-decoration: none; } .ds-back:hover { text-decoration: underline; } .ds-links a:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Bar with Reference Strip",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Sticky ink bar (name, nav, ES/EN, CV) over the running reference strip that names the current section.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header__bar\"><a class=\"ds-header__name\" href=\"#\">José Zapata</a><nav class=\"ds-header__nav\"><a href=\"#\">Partes</a><a href=\"#\">Stack</a><a href=\"#\">Contacto</a><span class=\"ds-header__lang\"><a href=\"#\">EN</a></span></nav><a class=\"ds-header__cv\" href=\"#\">CV</a></div><div class=\"ds-strip\"><span class=\"ds-strip__ref\">HOJA DE DATOS · José Zapata</span><span class=\"ds-strip__sec\"><span class=\"ds-strip__no\">1</span> Partes</span></div></header>",
+      "css": ".ds-header { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-header__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-header__bar a { color: inherit; } .ds-header__name { font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; text-decoration: none; } .ds-header__nav { display: flex; gap: 0.25rem 1.25rem; margin-left: auto; font-size: 0.9375rem; } .ds-header__nav a { text-decoration: none; padding-block: 0.4rem; } .ds-header__nav a:hover { text-decoration: underline; } .ds-header__bar a:focus-visible { outline: 2px solid var(--paper, #f6f6f2); outline-offset: 3px; } .ds-header__lang { border-left: 1px solid #4a4a46; padding-left: 1.25rem; } .ds-header__cv { padding: 0.55rem 1.1rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111) !important; font-size: 0.9375rem; font-weight: 700; text-decoration: none; transition: background-color 160ms ease-out; } .ds-header__cv:hover { background: var(--signal-press, #e64a12); } .ds-strip { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.25rem; padding: 0 1.5rem; background: var(--paper-fill, #e8e8e2); border-bottom: 2px solid var(--rule, #111111); color: var(--ink, #111111); font-size: 0.8125rem; } .ds-strip__ref, .ds-strip__no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-stretch: 87.5%; font-size: 0.75rem; } .ds-strip__no { margin-right: 0.25rem; }"
+    },
+    {
+      "name": "Ruled Table with Row Links",
+      "kind": "custom",
+      "refersTo": "table-cell",
+      "description": "The parts table: grey condensed header row, hairline rows, whole-row links that invert to ink; signal focus ring on the row.",
+      "html": "<table class=\"ds-ruled\"><thead><tr><th>Parte</th><th>Proyecto</th><th>Regla</th></tr></thead><tbody><tr class=\"ds-row\"><td class=\"ds-mono\">JZ-01</td><td><a class=\"ds-row__target\" href=\"#\">ViajesPro</a></td><td>Una agencia sin certificar no publica viajes.</td></tr><tr class=\"ds-row\"><td class=\"ds-mono\">JZ-02</td><td><a class=\"ds-row__target\" href=\"#\">Pet Adopt</a></td><td>Roles con JWT y API Key. <span class=\"ds-note\">(en curso)</span></td></tr></tbody></table>",
+      "css": ".ds-ruled { width: 100%; border-collapse: collapse; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); font-variant-numeric: tabular-nums; } .ds-ruled thead th { padding: 0.55rem 0.75rem 0.55rem 0; background: var(--paper-fill, #e8e8e2); border-bottom: 1px solid var(--rule, #111111); text-align: left; font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; } .ds-ruled td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--hair, #b9b9b1); text-align: left; vertical-align: top; } .ds-ruled tr > :first-child { padding-left: 0.6rem; } .ds-mono { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; } .ds-note { color: var(--ink-3, #5a5a55); } .ds-row { position: relative; transition: background-color 140ms ease-out, color 140ms ease-out; } .ds-row__target { color: inherit; font-weight: 700; font-stretch: 112%; text-decoration: none; } .ds-row__target::after { content: ''; position: absolute; inset: 0; } .ds-row:hover, .ds-row:focus-within { background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-row:hover .ds-note, .ds-row:focus-within .ds-note { color: #c9c9c1; } .ds-row__target:focus-visible { outline: none; } .ds-row:has(:focus-visible) { outline: 2px solid var(--signal, #ff5a1f); outline-offset: -2px; }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "refersTo": "spec-table-label",
+      "description": "Title-block and contact key/value table opened by a 2px ink rule, with an optional action column.",
+      "html": "<table class=\"ds-spec\"><tbody><tr><th>Ubicación</th><td>Managua, Nicaragua (UTC−6)</td><td></td></tr><tr><th>Idiomas</th><td>Español, inglés B2</td><td></td></tr><tr><th>Correo</th><td><a class=\"ds-spec__mono\" href=\"#\">correo@ejemplo.com</a></td><td class=\"ds-spec__action\"><button type=\"button\" class=\"ds-spec__btn\">Copiar</button></td></tr></tbody></table>",
+      "css": ".ds-spec { width: 100%; border-collapse: collapse; border-top: 2px solid var(--rule, #111111); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); } .ds-spec th, .ds-spec td { padding: 0.6rem 0.5rem 0.6rem 0; border-bottom: 1px solid var(--hair, #b9b9b1); text-align: left; vertical-align: middle; } .ds-spec th { width: 9.5rem; padding-right: 1rem; font-weight: 600; color: var(--ink-2, #3b3b38); } .ds-spec__mono { color: inherit; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; text-underline-offset: 0.2em; } .ds-spec__mono:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; } .ds-spec__action { width: 1%; white-space: nowrap; text-align: right; } .ds-spec__btn { min-height: 2.25rem; padding: 0.35rem 0.85rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 160ms ease-out; } .ds-spec__btn:hover { background: var(--signal-press, #e64a12); } .ds-spec__btn:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Part Reference Chip",
+      "kind": "chip",
+      "refersTo": "part-ref-chip",
+      "description": "Mono part number boxed in a 1px ink frame, linking a technology to the part that uses it.",
+      "html": "<span class=\"ds-tech\">FastAPI <a class=\"ds-chip\" href=\"#\">JZ-03</a> <a class=\"ds-chip\" href=\"#\">JZ-04</a></span>",
+      "css": ".ds-tech { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); } .ds-chip { display: inline-block; padding: 0.05rem 0.3rem; border: 1px solid var(--rule, #111111); color: var(--ink, #111111); font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.6875rem; font-stretch: 87.5%; text-decoration: none; } .ds-chip:hover { background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-chip:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+    },
+    {
+      "name": "Numbered Block Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Section headline on a 2px ink rule with the mono section number, followed by a 38rem caption.",
+      "html": "<div><h2 class=\"ds-block-title\"><span class=\"ds-sec-no\">1</span>Partes</h2><p class=\"ds-caption\">Cuatro proyectos, cada uno con la regla que hace cumplir en el servidor.</p></div>",
+      "css": ".ds-block-title { display: flex; align-items: baseline; gap: 0.75rem; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule, #111111); color: var(--ink, #111111); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: clamp(1.5rem, 3vw, 2rem); font-stretch: 118%; font-weight: 800; letter-spacing: -0.02em; } .ds-sec-no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.6em; font-weight: 500; font-stretch: 87.5%; } .ds-caption { max-width: 38rem; margin: 0.9rem 0 0; color: var(--ink-2, #3b3b38); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); line-height: 1.55; }"
+    },
+    {
+      "name": "Contents List",
+      "kind": "nav",
+      "refersTo": "contents-title",
+      "description": "Case-page table of contents: Label title in Graphite, auto-filling ordered list of mono number plus title, closed by a hairline.",
+      "html": "<nav class=\"ds-contents\"><h2 class=\"ds-contents__title\">Contenido</h2><ol class=\"ds-contents__list\"><li><a href=\"#\"><span class=\"ds-contents__no\">1</span> Arquitectura</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">2</span> API</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">3</span> Modelo de datos</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">4</span> Decisiones</a></li></ol></nav>",
+      "css": ".ds-contents { padding-block: 0.75rem; border-bottom: 1px solid var(--hair, #b9b9b1); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); color: var(--ink, #111111); } .ds-contents__title { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; color: var(--ink-2, #3b3b38); } .ds-contents__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.15rem 1.5rem; margin: 0; padding: 0; list-style: none; } .ds-contents__list a { display: block; padding-block: 0.3rem; color: inherit; text-decoration: none; } .ds-contents__list a:hover { text-decoration: underline; } .ds-contents__list a:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; } .ds-contents__no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Component Datasheet",
+    "overview": "The site presents José as a documented part: a manufacturer's datasheet printed on technical paper. Everything a recruiter or engineer needs is laid out as ruled tables, numbered sections and part numbers (JZ-01 to JZ-04), read the way an engineer reads a spec sheet: a title block with the key ratings, a parts table, then one sheet per part with role, endpoints, data model and decisions. The world refuses both the dark editorial dev portfolio (near-black, neon accent, mono eyebrows, aphorism hero) and the light card grid.\n\nDensity is high and calm. Hierarchy comes from rule weight, type width and numbering, not from color, shadow or containers. The palette is paper, ink and a warm grey hairline; one signal orange exists, and it means \"take the action\": download the CV or reach José. Motion is minimal and functional: rows invert to ink as a printed sheet highlights a row, and the running reference strip wipes in its current section.",
+    "keyCharacteristics": [
+      "Warm technical paper with pure ink type and ink rules; no surfaces stacked on surfaces.",
+      "Three rule weights carry all structure: 1px hairline, 2px ink rule, 6px heavy ink rule.",
+      "Archivo on its width axis: expanded for titles, normal for prose, condensed for table headers.",
+      "Martian Mono, condensed, only for part numbers, section numbers, the sheet reference, code and data.",
+      "A sticky ink header with a running reference strip that names the current section.",
+      "Tables are the primary layout device; on narrow screens they become stacked records.",
+      "Square corners everywhere; no shadows anywhere.",
+      "One authored line arrow (1.5 stroke, square caps) for direction; no unicode arrows, no icon set."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Is An Action Rule",
+        "body": "Signal orange marks only the CV and contact actions (plus the focus ring of an inverted row). It never decorates a heading, a number, a link, a border or an illustration. If more than two orange fills are visible in one viewport, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Inversion Rule",
+        "body": "Emphasis by state is shown by swapping paper and ink (rows, part-reference chips, selection), not by introducing a new color. A primary action that is not the CV or contact is an ink slab, not orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Carries Rank Rule",
+        "body": "Rank is expressed by the width axis as much as by size: 125% for the name, 118% for section titles, 112% for item titles, 100% for prose, 87.5% for column headers and mono. Don't fake wide or condensed with letter-spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Martian Mono sets values (part numbers, section numbers, codes, addresses, paths), never prose, never a label above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Sheet Rule",
+        "body": "If an element needs to stand apart, give it a rule, a grey fill or an ink inversion. Never a shadow, blur, gradient or translucent layer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every new section as a numbered block: a Headline on a 2px ink rule with the mono section number, a 38rem caption, then a ruled table, entries or figures.",
+      "Do put lists of comparable things (parts, endpoints, entities, contact channels, stack) in ruled tables, with `data-label` on every cell so they stack on narrow screens.",
+      "Do use the three rule weights (1px hairline, 2px ink, 6px ink) as the only structural devices.",
+      "Do set part numbers, section numbers, addresses, paths and identifiers in Martian Mono at 87.5% width.",
+      "Do express rank with Archivo's width axis (125 / 118 / 112 / 100 / 87.5) alongside size.",
+      "Do show hover and focus on rows and chips by inverting to ink.",
+      "Do keep text on paper in Ink, Graphite or Pencil Grey; keep Hairline Grey for dividers only.",
+      "Do continue the section count through closing blocks (All parts, Contact) so every block on a page has a number.",
+      "Do draw direction with the authored line arrow (1.5 stroke, left or out) and give every page, the 404 included, the header bar and reference strip."
+    ],
+    "donts": [
+      "Don't use Signal Orange for anything except the CV and contact actions and the focus ring of an inverted row.",
+      "Don't add shadows, gradients, blur, translucency or rounded corners.",
+      "Don't wrap content in cards or tiles; use rows, cells and hairlines.",
+      "Don't put mono eyebrow labels above headings, or set prose in mono.",
+      "Don't drift toward the dark editorial dev portfolio (near-black page, neon accent, aphorism hero) or the light card grid.",
+      "Don't add a second accent color or tint the paper.",
+      "Don't use unicode arrows (←, ↗, →) or an icon set; the one authored arrow is the only glyph."
+    ]
+  }
+}

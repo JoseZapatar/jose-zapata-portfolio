@@ -1,20 +1,30 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+
 import { siteConfig } from "@/config/site";
+import { projectSlugs } from "@/data";
+import { locales } from "@/i18n/config";
+
+const lastModified = new Date("2026-12-03");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const alternates = (path: string) => ({
+    languages: Object.fromEntries(locales.map((lang) => [lang, `${siteConfig.url}/${lang}${path}`])),
+  });
+
+  return locales.flatMap((lang) => [
     {
-      url: siteConfig.url,
-      lastModified: new Date("2026-07-30"),
-      changeFrequency: "monthly",
+      url: `${siteConfig.url}/${lang}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
       priority: 1,
+      alternates: alternates(""),
     },
-    ...projects.map((project) => ({
-      url: `${siteConfig.url}/projects/${project.slug}`,
-      lastModified: new Date("2026-07-30"),
+    ...projectSlugs.map((slug) => ({
+      url: `${siteConfig.url}/${lang}/projects/${slug}`,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      alternates: alternates(`/projects/${slug}`),
     })),
-  ];
+  ]);
 }

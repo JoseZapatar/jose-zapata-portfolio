@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "José Zapata | Portfolio",
+    name: "José Zapata — Full stack junior",
     short_name: "José Zapata",
     description:
-      "Portfolio profesional de José Zapata, Backend y Full Stack Developer.",
-    start_url: "/",
+      "Portafolio de José Zapata, desarrollador full stack junior.",
+    start_url: "/es",
     display: "standalone",
-    background_color: "#05070b",
-    theme_color: "#05070b",
+    background_color: "#f6f6f2",
+    theme_color: "#f6f6f2",
     lang: "es",
     icons: [
       {

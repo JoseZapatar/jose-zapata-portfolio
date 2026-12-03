@@ -1,26 +1,26 @@
 export const siteConfig = {
   name: "José Zapata",
-  title: "José Zapata — Backend & Full Stack Developer",
-  description:
-    "Portfolio de José Zapata, desarrollador backend y full stack especializado en ASP.NET Core, APIs REST, SQL Server, React y Next.js.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "https://jose-zapata-portfolio.vercel.app",
-  locale: "es_NI",
-  language: "es",
+  openGraphLocale: { es: "es_NI", en: "en_US" },
   email: "joseangelzapatarosales@gmail.com",
   github: "https://github.com/JoseZapatar",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "",
   resume: "/cv.pdf",
   keywords: [
     "José Zapata",
-    "desarrollador backend",
-    "full stack developer",
+    "desarrollador full stack junior",
+    "junior full stack developer",
     "ASP.NET Core",
+    "FastAPI",
     "C#",
+    "Python",
     "SQL Server",
+    "PostgreSQL",
     "React",
     "Next.js",
+    "Expo",
     "TypeScript",
     "REST API",
     "Nicaragua",
