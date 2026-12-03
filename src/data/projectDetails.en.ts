@@ -1020,7 +1020,7 @@ export const projectDetails: ProjectDetail[] = [
                 problem:
                     "Exposing database entities directly increases coupling between the API and the client.",
                 solution:
-                    "I implemented a DTO layer to control the data sent and received, making it easier to evolve the model without affecting the frontend.",
+                    "A DTO layer controls the data sent and received, making it easier to evolve the model without affecting the frontend.",
                 technologies: [
                     "DTO Pattern",
                     "ASP.NET Core",
@@ -1059,7 +1059,7 @@ export const projectDetails: ProjectDetail[] = [
                 problem:
                     "The authenticated user’s information had to be available across the whole application without prop drilling.",
                 solution:
-                    "I implemented Zustand as a global store to keep the session, role and user data accessible from any module.",
+                    "Zustand serves as a global store that keeps the session, role and user data accessible from any module.",
                 technologies: [
                     "Zustand",
                     "React",

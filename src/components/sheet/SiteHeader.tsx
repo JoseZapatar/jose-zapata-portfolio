@@ -27,7 +27,7 @@ export default function SiteHeader({ lang, t, reference }: SiteHeaderProps) {
             <Link href={`/${lang}#contacto`}>{t.nav.contact}</Link>
             <LangSwitch lang={lang} label={t.nav.switchLabel} text={t.nav.switchTo} />
           </nav>
-          <a href={siteConfig.resume} download className="action site-header__cv">
+          <a href={siteConfig.resume[lang]} download className="action site-header__cv">
             {t.nav.cv}
           </a>
         </div>

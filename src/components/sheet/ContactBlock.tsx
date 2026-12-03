@@ -1,15 +1,17 @@
 import { siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 import CopyEmail from "./CopyEmail";
 
 type ContactBlockProps = {
+  lang: Locale;
   t: Dictionary;
   number: string;
   heading: string;
 };
 
-export default function ContactBlock({ t, number, heading }: ContactBlockProps) {
+export default function ContactBlock({ lang, t, number, heading }: ContactBlockProps) {
   const rows = [
     {
       label: t.contact.github,
@@ -62,7 +64,7 @@ export default function ContactBlock({ t, number, heading }: ContactBlockProps) 
             <th scope="row">{t.contact.cv}</th>
             <td>{t.contact.cvMeta}</td>
             <td className="spec__action">
-              <a href={siteConfig.resume} download className="action action--small">
+              <a href={siteConfig.resume[lang]} download className="action action--small">
                 {t.contact.download}
               </a>
             </td>

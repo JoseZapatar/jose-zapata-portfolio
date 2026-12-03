@@ -16,7 +16,7 @@ export const projects: Project[] = [
       result: "The rule stays in force even if the frontend changes or a mobile app is added.",
     },
     role:
-      "I designed and built the REST APIs with ASP.NET Core, implemented JWT authentication, role-based authorization and validations for certified agents, designed the SQL Server database and integrated the frontend with the API.",
+      "In a team of 4, I implemented agent certification, travel itineraries, and refunds and rescheduling with notifications in the ASP.NET Core API. A teammate built the API’s foundation, authentication and models, and two others built the frontend.",
     highlights: [
       "Agent certification and validation",
       "Management of packages, destinations and availability",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
       result: "The adoption flow became clearer for both users and administrators.",
     },
     role:
-      "I built the REST APIs and the adoption request flow with administrative approval, implemented JWT authentication, roles and API Key protection, and integrated React Query to consume the API.",
+      "In a team of 2, I set up the ASP.NET Core backend and the React frontend, including their connection to the API. My teammate built most of the models, endpoints and features.",
     highlights: [
       "Management of pets and adopter profiles",
       "Approval and rejection of requests",

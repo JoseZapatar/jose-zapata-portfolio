@@ -502,7 +502,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </table>
         </nav>
 
-        <ContactBlock t={t} number={String(sections.length + 2)} heading={c.contactHeading} />
+        <ContactBlock lang={lang} t={t} number={String(sections.length + 2)} heading={c.contactHeading} />
       </main>
 
       <SiteFooter t={t} />
