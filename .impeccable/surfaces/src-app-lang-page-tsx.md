@@ -9,7 +9,7 @@ related_targets: ["src/app/[lang]/projects/[slug]/page.tsx"]
 
 Scope: home (`src/app/[lang]/page.tsx`), case-study template (`src/app/[lang]/projects/[slug]/page.tsx`) and 404, in Spanish and English. Visitor mode: Experience with a Persuade goal (CV download or email).
 
-Audience and job: remote recruiters (30-second skim) and senior engineers checking depth. Action: download the CV or write. Proof: the rule each project enforces on the server, his role in each team, breadth across web, mobile and data. Constraints: no invented facts; ViajesPro and Pet Adopt team size, role split and domain decisions are pending from the user; no English CV yet.
+Audience and job: remote recruiters (30-second skim) and senior engineers checking depth. Action: download the CV or write. Proof: the rule each project enforces on the server, his role in each team, breadth across web, mobile and data. Constraints: no invented facts; ViajesPro and Pet Adopt domain decisions are still pending from the user.
 
 ## Direction contract
 
