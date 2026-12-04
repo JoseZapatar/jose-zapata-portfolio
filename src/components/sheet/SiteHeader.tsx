@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 import LangSwitch from "./LangSwitch";
+import MissionPatch from "./MissionPatch";
 import RefStrip from "./RefStrip";
 import ThemeToggle from "./ThemeToggle";
 
@@ -20,9 +21,10 @@ export default function SiteHeader({ lang, t, reference, contactHref }: SiteHead
   return (
     <header className="site-header">
       <div className="site-header__bar">
-        <div className="sheet site-header__inner">
+        <div className="wrap site-header__inner">
           <Link href={`/${lang}`} className="site-header__name" aria-label={t.nav.home}>
-            José Zapata
+            <MissionPatch slug="jz" size={32} />
+            <span>José Zapata</span>
           </Link>
           <nav aria-label={lang === "es" ? "Principal" : "Main"} className="site-header__nav">
             <Link href={`/${lang}#partes`}>{t.nav.parts}</Link>
@@ -31,7 +33,7 @@ export default function SiteHeader({ lang, t, reference, contactHref }: SiteHead
             <LangSwitch lang={lang} label={t.nav.switchLabel} text={t.nav.switchTo} />
             <ThemeToggle toDark={t.nav.themeToDark} toLight={t.nav.themeToLight} />
           </nav>
-          <a href={siteConfig.resume[lang]} target="_blank" rel="noopener" className="action site-header__cv">
+          <a href={siteConfig.resume[lang]} target="_blank" rel="noopener" className="action action--small site-header__cv">
             {t.nav.cv}
           </a>
         </div>

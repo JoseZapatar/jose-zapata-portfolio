@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Anybody, Azeret_Mono, Public_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -11,17 +11,23 @@ import { getDictionary } from "@/i18n/dictionaries";
 
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const anybody = Anybody({
+  variable: "--font-anybody",
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],
+  weight: "variable",
   display: "swap",
 });
 
-const martianMono = Martian_Mono({
-  variable: "--font-martian",
+const publicSans = Public_Sans({
+  variable: "--font-public",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
+  display: "swap",
+});
+
+const azeretMono = Azeret_Mono({
+  variable: "--font-azeret",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -65,8 +71,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a18" },
+    { media: "(prefers-color-scheme: light)", color: "#F1F1EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1222" },
   ],
   colorScheme: "light dark",
 };
@@ -77,7 +83,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${archivo.variable} ${martianMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} data-scroll-behavior="smooth" className={`${anybody.variable} ${publicSans.variable} ${azeretMono.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

@@ -1,452 +1,194 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T12:00:00Z",
+  "generatedAt": "2026-12-04T00:00:00Z",
   "title": "Design System: José Zapata, Portfolio",
   "extensions": {
     "colorMeta": {
-      "signal": {
-        "role": "primary",
-        "displayName": "Signal Orange",
-        "canonical": "#ff5a1f",
-        "tonalRamp": [
-          "#3d1405",
-          "#6e2309",
-          "#a8340d",
-          "#e64a12",
-          "#ff5a1f",
-          "#ff8a5c",
-          "#ffbfa3",
-          "#ffe9df"
-        ],
-        "dark": "#ff5a1f"
-      },
-      "signal-press": {
-        "role": "primary",
-        "displayName": "Signal Press",
-        "canonical": "#e64a12",
-        "tonalRamp": [
-          "#3d1405",
-          "#6e2309",
-          "#a8340d",
-          "#e64a12",
-          "#ff5a1f",
-          "#ff8a5c",
-          "#ffbfa3",
-          "#ffe9df"
-        ],
-        "dark": "#ff7a45"
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Technical Paper",
-        "canonical": "#f6f6f2",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#1a1a18"
-      },
-      "paper-fill": {
-        "role": "neutral",
-        "displayName": "Header Fill Grey",
-        "canonical": "#e8e8e2",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#242421"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#111111",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#ecebe4"
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Graphite",
-        "canonical": "#3b3b38",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#c4c3bb"
-      },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Pencil Grey",
-        "canonical": "#5a5a55",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#a3a29a"
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule Ink",
-        "canonical": "#111111",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#ecebe4"
-      },
-      "hair": {
-        "role": "neutral",
-        "displayName": "Hairline Grey",
-        "canonical": "#b9b9b1",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#b9b9b1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#45453f"
-      },
-      "ink-reverse-note": {
-        "role": "neutral",
-        "displayName": "Reverse Note Grey",
-        "canonical": "#c9c9c1",
-        "tonalRamp": [
-          "#111111",
-          "#2a2a28",
-          "#3b3b38",
-          "#5a5a55",
-          "#8f8f88",
-          "#c9c9c1",
-          "#e8e8e2",
-          "#f6f6f2"
-        ],
-        "dark": "#3b3b38"
-      },
-      "bar": {
-        "role": "neutral",
-        "displayName": "Header Bar",
-        "canonical": "#111111",
-        "dark": "#000000"
-      },
-      "bar-text": {
-        "role": "neutral",
-        "displayName": "Header Bar Text",
-        "canonical": "#f6f6f2",
-        "dark": "#ecebe4"
-      },
-      "bar-rule": {
-        "role": "neutral",
-        "displayName": "Header Bar Rule",
-        "canonical": "#4a4a46",
-        "dark": "#3a3a36"
-      },
-      "bar-muted": {
-        "role": "neutral",
-        "displayName": "Header Bar Muted",
-        "canonical": "#8f8f88",
-        "dark": "#8f8f88"
-      },
-      "on-signal": {
-        "role": "neutral",
-        "displayName": "Text On Signal",
-        "canonical": "#111111",
-        "dark": "#111111"
-      }
+      "orange": { "role": "primary", "displayName": "International Orange", "canonical": "#ff4f00", "tonalRamp": ["oklch(25% 0.09 37)", "oklch(35% 0.13 37)", "oklch(45% 0.17 37)", "oklch(55% 0.21 37)", "oklch(66% 0.23 37)", "oklch(74% 0.17 40)", "oklch(84% 0.10 45)", "oklch(95% 0.03 50)"] },
+      "orange-press": { "role": "primary", "displayName": "Orange Press", "canonical": "#e64600" },
+      "navy": { "role": "secondary", "displayName": "Mission Navy", "canonical": "#14213d", "tonalRamp": ["oklch(15% 0.04 265)", "oklch(25% 0.06 265)", "oklch(35% 0.07 265)", "oklch(45% 0.07 265)", "oklch(55% 0.06 265)", "oklch(65% 0.05 265)", "oklch(80% 0.03 265)", "oklch(95% 0.01 265)"] },
+      "navy-press": { "role": "secondary", "displayName": "Navy Press", "canonical": "#0d1730" },
+      "on-orange-2": { "role": "secondary", "displayName": "Navy on Orange, secondary", "canonical": "color-mix(in srgb, #14213d 92%, #ff4f00)" },
+      "gold": { "role": "tertiary", "displayName": "Thread Gold", "canonical": "#c9a227", "tonalRamp": ["oklch(25% 0.05 90)", "oklch(35% 0.07 90)", "oklch(45% 0.09 90)", "oklch(55% 0.11 90)", "oklch(65% 0.13 90)", "oklch(72% 0.14 90)", "oklch(84% 0.09 92)", "oklch(95% 0.03 95)"] },
+      "cream": { "role": "neutral", "displayName": "Cream Thread", "canonical": "#f1f1ee" },
+      "paper": { "role": "neutral", "displayName": "Flight-plan Paper", "canonical": "light-dark(#f1f1ee, #0b1222)", "tonalRamp": ["oklch(18% 0.035 265)", "oklch(25% 0.03 265)", "oklch(35% 0.02 250)", "oklch(50% 0.015 200)", "oklch(65% 0.01 150)", "oklch(80% 0.006 120)", "oklch(91% 0.005 115)", "oklch(95.5% 0.004 110)"] },
+      "paper-dark": { "role": "neutral", "displayName": "Navy Panel (dark paper)", "canonical": "light-dark(#f1f1ee, #0b1222)" },
+      "paper-2": { "role": "neutral", "displayName": "Paper 2", "canonical": "light-dark(#e4e5e0, #131d33)" },
+      "paper-2-dark": { "role": "neutral", "displayName": "Paper 2, dark", "canonical": "light-dark(#e4e5e0, #131d33)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "light-dark(#14213d, #eef0f2)" },
+      "ink-dark": { "role": "neutral", "displayName": "Ink, dark", "canonical": "light-dark(#14213d, #eef0f2)" },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "light-dark(#3a4560, #b8c0cf)" },
+      "ink-2-dark": { "role": "neutral", "displayName": "Ink 2, dark", "canonical": "light-dark(#3a4560, #b8c0cf)" },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "light-dark(#5b6478, #8a94a8)" },
+      "ink-3-dark": { "role": "neutral", "displayName": "Ink 3, dark", "canonical": "light-dark(#5b6478, #8a94a8)" },
+      "band": { "role": "neutral", "displayName": "Footer Band", "canonical": "light-dark(#14213d, #131d33)" },
+      "band-dark": { "role": "neutral", "displayName": "Footer Band, dark", "canonical": "light-dark(#14213d, #131d33)" },
+      "band-text": { "role": "neutral", "displayName": "Footer Text", "canonical": "light-dark(#f1f1ee, #eef0f2)" },
+      "band-text-dark": { "role": "neutral", "displayName": "Footer Text, dark", "canonical": "light-dark(#f1f1ee, #eef0f2)" }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The name in the home title block; Archivo 125% width."
-      },
-      "display-case": {
-        "displayName": "Display Case",
-        "purpose": "Project name on case pages and the 404 title."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Numbered block titles on a 2px ink rule, mono section number first."
-      },
-      "subtitle": {
-        "displayName": "Subtitle",
-        "purpose": "Role line inside the h1, in Graphite."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Feature, entry and project-row titles; header name."
-      },
-      "body-lead": {
-        "displayName": "Body Lead",
-        "purpose": "Title-block summary."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Prose and captions at a 38rem measure; tabular numerals."
-      },
-      "table": {
-        "displayName": "Table",
-        "purpose": "Ruled and spec table cells."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Column headers on the grey header fill and the Contents label on case pages; condensed 87.5%."
-      },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Part and section numbers, addresses, paths, identifiers."
-      },
-      "mono-ref": {
-        "displayName": "Mono Ref",
-        "purpose": "Sheet reference and section number in the reference strip."
-      }
+      "display": { "displayName": "Display", "purpose": "The name in the launch field. Anybody 800 at wdth 140; fixed 2.75rem under 480px." },
+      "display-case": { "displayName": "Display, case", "purpose": "Project title in the case-study mission head, wdth 125." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; case pages use clamp(2rem, 4vw, 3.25rem)." },
+      "title": { "displayName": "Title", "purpose": "Mission spread titles, objectives, cover titles, decision-log questions." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Stack categories, sub-titles, flight-rule titles, entity names, table captions." },
+      "role": { "displayName": "Role", "purpose": "Role line under the display name and the case subtitle." },
+      "lead": { "displayName": "Lead", "purpose": "Launch summary, mission-head summary, contact band text." },
+      "body": { "displayName": "Body", "purpose": "Prose at 60 to 70ch, tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Chips, placard labels, table heads. Sentence case." },
+      "mono": { "displayName": "Mono (data)", "purpose": "Designators, phase and figure numbers, emails, URLs, paths. Data only." }
     },
-    "strokes": [
-      {
-        "name": "hairline",
-        "value": "1px solid #b9b9b1",
-        "purpose": "Row dividers, cell separators, entry dividers."
-      },
-      {
-        "name": "rule",
-        "value": "2px solid #111111",
-        "purpose": "Opens tables, underlines block titles and the reference strip."
-      },
-      {
-        "name": "rule-heavy",
-        "value": "6px solid #111111",
-        "purpose": "Closes the title block and opens the footer."
-      },
-      {
-        "name": "frame",
-        "value": "1px solid #111111",
-        "purpose": "Image frames, part-reference chips, table header underline."
-      },
-      {
-        "name": "arrow",
-        "value": "1.5px currentColor, square caps, 14px box",
-        "purpose": "The one authored arrow (left for back, out for external links)."
-      }
-    ],
     "shadows": [],
+    "strokes": [
+      { "name": "row-rule", "value": "1px solid var(--ink)", "purpose": "Manifest, objective, inventory, trio, log and 404 rows." },
+      { "name": "head-rule", "value": "2px solid var(--ink)", "purpose": "Table heads and entity tops." },
+      { "name": "current-rule", "value": "3px solid var(--orange)", "purpose": "The current mission in the all-missions list; lesson tick (2rem x 3px)." },
+      { "name": "hairline", "value": "1px solid color-mix(in srgb, var(--ink) 18%, transparent)", "purpose": "Screenshot outlines, table rows, relations, tape edge." },
+      { "name": "placard-border", "value": "2px solid var(--orange)", "purpose": "Flight-rule placards." },
+      { "name": "stitch", "value": "outline: 1.5px dashed var(--ink-3); outline-offset: -4px", "purpose": "Stitched stack tags." },
+      { "name": "focus", "value": "outline: 2px solid var(--orange); outline-offset: 2px", "purpose": "Global focus ring; navy inside .on-orange." }
+    ],
     "motion": [
-      {
-        "name": "action-press",
-        "value": "background-color 160ms ease-out",
-        "purpose": "Signal action hover."
-      },
-      {
-        "name": "ink-press",
-        "value": "background-color 160ms ease-out",
-        "purpose": "Ink action hover to Graphite."
-      },
-      {
-        "name": "row-invert",
-        "value": "background-color 140ms ease-out, color 140ms ease-out",
-        "purpose": "Row link inversion to ink."
-      },
-      {
-        "name": "strip-in",
-        "value": "clip-path inset(0 0 0 100%) to inset(0) over 220ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Reference strip section label wipe; only under prefers-reduced-motion: no-preference."
-      },
-      {
-        "name": "scroll",
-        "value": "scroll-behavior: smooth",
-        "purpose": "Anchor scrolling; only under prefers-reduced-motion: no-preference."
-      }
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrances (field wipe 700ms, word rise 760ms, rise 640ms), spread passe-partout and image scale (700ms), tape label wipe (240ms), hero reveal (900ms)." },
+      { "name": "spring", "value": "linear(0, 0.2 5%, 0.62 12%, 0.98 20%, 1.1 28%, 1.07 36%, 1.01 46%, 0.99 58%, 1)", "purpose": "CSS damped spring with overshoot: patch arc entrance (1000ms, staggered 90ms), arrow nudge and rail node (500ms), scroll-driven patch spring on spreads." },
+      { "name": "spring-js", "value": "{ type: 'spring', stiffness: 260, damping: 30 }", "purpose": "Motion (motion/react) spring for patch promotion and the cover unfold in the mission selector; duration 0 under reduced motion." },
+      { "name": "state-color", "value": "160ms ease-out", "purpose": "Background and border colour on actions." },
+      { "name": "ring-spin", "value": "40s linear infinite", "purpose": "Ring lettering on the front patch; disabled under reduced motion." },
+      { "name": "tape-fill", "value": "animation-timeline: scroll(root)", "purpose": "Countdown tape progress fill; kept under reduced motion because it is progress." },
+      { "name": "view-reveal", "value": "animation-timeline: view(); animation-range: entry 0% entry 70%", "purpose": "Spread and gallery screenshots wipe in from the side; patches spring in (entry 30% to 90%)." },
+      { "name": "patch-morph", "value": "React ViewTransition name patch-{slug}, share patch-morph", "purpose": "Shared-element morph of the patch from home cover or spread into the case header; view-transition animations set to none under reduced motion." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce)", "purpose": "Every entrance and reveal is gated behind no-preference; frame, image, arrow and node transitions are removed; view transitions are disabled; final states appear instantly." }
     ],
     "breakpoints": [
-      {
-        "name": "stack-columns",
-        "value": "900px"
-      },
-      {
-        "name": "stack-records",
-        "value": "720px"
-      }
+      { "name": "spread-stack", "value": "1100px" },
+      { "name": "single-column", "value": "900px" },
+      { "name": "nav-wrap", "value": "720px" },
+      { "name": "compact", "value": "480px" }
     ]
   },
   "components": [
     {
-      "name": "Signal Action",
+      "name": "Orange Action",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The CV download and contact action. The only orange on the page.",
-      "html": "<a class=\"ds-action\" href=\"#\">Descargar CV</a>",
-      "css": ".ds-action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.1rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action:hover { background: var(--signal-press, #e64a12); } .ds-action:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+      "refersTo": "action-primary",
+      "description": "Primary action on paper (the header CV link).",
+      "html": "<a class=\"ds-action\" href=\"#\">Download CV</a>",
+      "css": ".ds-action { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.5rem; background: #ff4f00; color: #14213d; border: 2px solid #ff4f00; border-radius: 0.25rem; font-family: 'Public Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; } .ds-action:hover { background: #e64600; border-color: #e64600; } .ds-action:focus-visible { outline: 2px solid #ff4f00; outline-offset: 2px; }"
     },
     {
-      "name": "Signal Action, Small",
+      "name": "Navy Action on Orange Field",
       "kind": "button",
-      "refersTo": "button-primary-small",
-      "description": "Compact action in the contact table: copy email, download CV.",
-      "html": "<button type=\"button\" class=\"ds-action-sm\">Copiar</button>",
-      "css": ".ds-action-sm { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 0.35rem 0.85rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action-sm:hover { background: var(--signal-press, #e64a12); } .ds-action-sm:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+      "refersTo": "action-navy",
+      "description": "Primary action inside an orange field, with the outline action beside it.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-action-navy\" href=\"#\">Download CV</a> <button class=\"ds-action-outline\" type=\"button\">Copy email</button></div>",
+      "css": ".ds-field { display: flex; gap: 1rem; align-items: center; padding: 2rem; background: #ff4f00; color: #14213d; } .ds-action-navy, .ds-action-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.5rem; border: 2px solid #14213d; border-radius: 0.25rem; font-family: 'Public Sans', Arial, sans-serif; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; } .ds-action-navy { background: #14213d; color: #f1f1ee; } .ds-action-navy:hover { background: #0d1730; border-color: #0d1730; } .ds-action-outline { background: transparent; color: #14213d; } .ds-action-outline:hover { background: color-mix(in srgb, #14213d 12%, transparent); } .ds-field :focus-visible { outline: 2px solid #14213d; outline-offset: 2px; }"
     },
     {
-      "name": "Ink Action",
-      "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Primary action that is not the CV or contact, e.g. the 404's way back to the sheet. Ink slab, Graphite on hover.",
-      "html": "<a class=\"ds-action-ink\" href=\"#\">Volver a la hoja de datos</a>",
-      "css": ".ds-action-ink { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.1rem; background: var(--ink, #111111); color: var(--paper, #f6f6f2); border: 0; border-radius: 0; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease-out; } .ds-action-ink:hover { background: var(--ink-2, #3b3b38); } .ds-action-ink:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
-    },
-    {
-      "name": "Out Link and Back Link",
-      "kind": "custom",
-      "description": "External links carry the authored out arrow; the case-page back link carries the left arrow. One 1.5 stroke, inherits text color.",
-      "html": "<p class=\"ds-links\"><a class=\"ds-back\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\" class=\"ds-arrow\"><path d=\"M13 7H2M6.5 2.5 2 7l4.5 4.5\"/></svg> Tabla de partes</a><br><a class=\"ds-out\" href=\"#\">Repositorio (GitHub) <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\" class=\"ds-arrow\"><path d=\"M4 10 11 3M5 3h6v6\"/></svg></a></p>",
-      "css": ".ds-links { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); color: var(--ink, #111111); line-height: 2; } .ds-links a { color: inherit; } .ds-arrow { display: inline-block; vertical-align: -0.1em; } .ds-out { display: inline-flex; align-items: baseline; gap: 0.35rem; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9375rem; text-decoration: none; } .ds-back:hover { text-decoration: underline; } .ds-links a:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
-    },
-    {
-      "name": "Header Bar with Reference Strip",
-      "kind": "nav",
-      "refersTo": "header-bar",
-      "description": "Sticky ink bar (name, nav, ES/EN, CV) over the running reference strip that names the current section.",
-      "html": "<header class=\"ds-header\"><div class=\"ds-header__bar\"><a class=\"ds-header__name\" href=\"#\">José Zapata</a><nav class=\"ds-header__nav\"><a href=\"#\">Partes</a><a href=\"#\">Stack</a><a href=\"#\">Contacto</a><span class=\"ds-header__lang\"><a href=\"#\">EN</a></span></nav><a class=\"ds-header__cv\" href=\"#\">CV</a></div><div class=\"ds-strip\"><span class=\"ds-strip__ref\">HOJA DE DATOS · José Zapata</span><span class=\"ds-strip__sec\"><span class=\"ds-strip__no\">1</span> Partes</span></div></header>",
-      "css": ".ds-header { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-header__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-header__bar a { color: inherit; } .ds-header__name { font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; text-decoration: none; } .ds-header__nav { display: flex; gap: 0.25rem 1.25rem; margin-left: auto; font-size: 0.9375rem; } .ds-header__nav a { text-decoration: none; padding-block: 0.4rem; } .ds-header__nav a:hover { text-decoration: underline; } .ds-header__bar a:focus-visible { outline: 2px solid var(--paper, #f6f6f2); outline-offset: 3px; } .ds-header__lang { border-left: 1px solid #4a4a46; padding-left: 1.25rem; } .ds-header__cv { padding: 0.55rem 1.1rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111) !important; font-size: 0.9375rem; font-weight: 700; text-decoration: none; transition: background-color 160ms ease-out; } .ds-header__cv:hover { background: var(--signal-press, #e64a12); } .ds-strip { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.25rem; padding: 0 1.5rem; background: var(--paper-fill, #e8e8e2); border-bottom: 2px solid var(--rule, #111111); color: var(--ink, #111111); font-size: 0.8125rem; } .ds-strip__ref, .ds-strip__no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-stretch: 87.5%; font-size: 0.75rem; } .ds-strip__no { margin-right: 0.25rem; }"
-    },
-    {
-      "name": "Ruled Table with Row Links",
-      "kind": "custom",
-      "refersTo": "table-cell",
-      "description": "The parts table: grey condensed header row, hairline rows, whole-row links that invert to ink; signal focus ring on the row.",
-      "html": "<table class=\"ds-ruled\"><thead><tr><th>Parte</th><th>Proyecto</th><th>Regla</th></tr></thead><tbody><tr class=\"ds-row\"><td class=\"ds-mono\">JZ-01</td><td><a class=\"ds-row__target\" href=\"#\">ViajesPro</a></td><td>Una agencia sin certificar no publica viajes.</td></tr><tr class=\"ds-row\"><td class=\"ds-mono\">JZ-02</td><td><a class=\"ds-row__target\" href=\"#\">Pet Adopt</a></td><td>Roles con JWT y API Key. <span class=\"ds-note\">(en curso)</span></td></tr></tbody></table>",
-      "css": ".ds-ruled { width: 100%; border-collapse: collapse; font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); font-variant-numeric: tabular-nums; } .ds-ruled thead th { padding: 0.55rem 0.75rem 0.55rem 0; background: var(--paper-fill, #e8e8e2); border-bottom: 1px solid var(--rule, #111111); text-align: left; font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; } .ds-ruled td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--hair, #b9b9b1); text-align: left; vertical-align: top; } .ds-ruled tr > :first-child { padding-left: 0.6rem; } .ds-mono { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; } .ds-note { color: var(--ink-3, #5a5a55); } .ds-row { position: relative; transition: background-color 140ms ease-out, color 140ms ease-out; } .ds-row__target { color: inherit; font-weight: 700; font-stretch: 112%; text-decoration: none; } .ds-row__target::after { content: ''; position: absolute; inset: 0; } .ds-row:hover, .ds-row:focus-within { background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-row:hover .ds-note, .ds-row:focus-within .ds-note { color: #c9c9c1; } .ds-row__target:focus-visible { outline: none; } .ds-row:has(:focus-visible) { outline: 2px solid var(--signal, #ff5a1f); outline-offset: -2px; }"
-    },
-    {
-      "name": "Spec Table",
-      "kind": "custom",
-      "refersTo": "spec-table-label",
-      "description": "Title-block and contact key/value table opened by a 2px ink rule, with an optional action column.",
-      "html": "<table class=\"ds-spec\"><tbody><tr><th>Ubicación</th><td>Managua, Nicaragua (UTC−6)</td><td></td></tr><tr><th>Idiomas</th><td>Español, inglés B2</td><td></td></tr><tr><th>Correo</th><td><a class=\"ds-spec__mono\" href=\"#\">correo@ejemplo.com</a></td><td class=\"ds-spec__action\"><button type=\"button\" class=\"ds-spec__btn\">Copiar</button></td></tr></tbody></table>",
-      "css": ".ds-spec { width: 100%; border-collapse: collapse; border-top: 2px solid var(--rule, #111111); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); } .ds-spec th, .ds-spec td { padding: 0.6rem 0.5rem 0.6rem 0; border-bottom: 1px solid var(--hair, #b9b9b1); text-align: left; vertical-align: middle; } .ds-spec th { width: 9.5rem; padding-right: 1rem; font-weight: 600; color: var(--ink-2, #3b3b38); } .ds-spec__mono { color: inherit; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; text-underline-offset: 0.2em; } .ds-spec__mono:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; } .ds-spec__action { width: 1%; white-space: nowrap; text-align: right; } .ds-spec__btn { min-height: 2.25rem; padding: 0.35rem 0.85rem; background: var(--signal, #ff5a1f); color: var(--ink, #111111); border: 0; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 160ms ease-out; } .ds-spec__btn:hover { background: var(--signal-press, #e64a12); } .ds-spec__btn:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
-    },
-    {
-      "name": "Part Reference Chip",
+      "name": "Status Chips",
       "kind": "chip",
-      "refersTo": "part-ref-chip",
-      "description": "Mono part number boxed in a 1px ink frame, linking a technology to the part that uses it.",
-      "html": "<span class=\"ds-tech\">FastAPI <a class=\"ds-chip\" href=\"#\">JZ-03</a> <a class=\"ds-chip\" href=\"#\">JZ-04</a></span>",
-      "css": ".ds-tech { font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: 0.9375rem; color: var(--ink, #111111); } .ds-chip { display: inline-block; padding: 0.05rem 0.3rem; border: 1px solid var(--rule, #111111); color: var(--ink, #111111); font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.6875rem; font-stretch: 87.5%; text-decoration: none; } .ds-chip:hover { background: var(--ink, #111111); color: var(--paper, #f6f6f2); } .ds-chip:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; }"
+      "refersTo": "chip-live",
+      "description": "Status palette law: live solid ink, hackathon solid gold, team outlined.",
+      "html": "<p class=\"ds-meta\"><span class=\"ds-mono\">JZ-01</span><span class=\"ds-chip ds-chip--live\">Live demo</span><span class=\"ds-chip ds-chip--hackathon\">Hackathon</span><span class=\"ds-chip ds-chip--team\">team of 4</span></p>",
+      "css": ".ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0; font-family: 'Public Sans', Arial, sans-serif; color: #14213d; } .ds-mono { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 0.8125em; } .ds-chip { display: inline-flex; align-items: center; padding: 0.125rem 0.75rem; border: 1px solid transparent; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; line-height: 1.5; } .ds-chip--live { background: #14213d; color: #f1f1ee; } .ds-chip--hackathon { background: #c9a227; color: #14213d; } .ds-chip--team { background: transparent; border-color: #3a4560; color: #14213d; font-weight: 500; }"
     },
     {
-      "name": "Numbered Block Title",
+      "name": "Flight-rule Placard",
+      "kind": "card",
+      "refersTo": "placard",
+      "description": "The rule the server enforces, on paper-2 inside a 2px orange border.",
+      "html": "<div class=\"ds-placard\"><p class=\"ds-placard__label\">Flight rule</p><p class=\"ds-placard__rule\">An uncertified agency cannot publish trips.</p></div>",
+      "css": ".ds-placard { padding: 1rem 1.5rem; background: #e4e5e0; border: 2px solid #ff4f00; color: #14213d; font-family: 'Public Sans', Arial, sans-serif; } .ds-placard__label { margin: 0 0 0.25rem; font-size: 0.8125rem; font-weight: 700; color: #3a4560; } .ds-placard__rule { margin: 0; max-width: 40ch; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }"
+    },
+    {
+      "name": "Crew Manifest",
       "kind": "custom",
-      "refersTo": "headline",
-      "description": "Section headline on a 2px ink rule with the mono section number, followed by a 38rem caption.",
-      "html": "<div><h2 class=\"ds-block-title\"><span class=\"ds-sec-no\">1</span>Partes</h2><p class=\"ds-caption\">Cuatro proyectos, cada uno con la regla que hace cumplir en el servidor.</p></div>",
-      "css": ".ds-block-title { display: flex; align-items: baseline; gap: 0.75rem; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule, #111111); color: var(--ink, #111111); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); font-size: clamp(1.5rem, 3vw, 2rem); font-stretch: 118%; font-weight: 800; letter-spacing: -0.02em; } .ds-sec-no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.6em; font-weight: 500; font-stretch: 87.5%; } .ds-caption { max-width: 38rem; margin: 0.9rem 0 0; color: var(--ink-2, #3b3b38); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); line-height: 1.55; }"
+      "refersTo": "orange-field",
+      "description": "Ruled definition rows; on an orange field the rules and terms turn navy.",
+      "html": "<dl class=\"ds-manifest\"><div class=\"ds-row\"><dt>Based in</dt><dd>Managua, UTC−6</dd></div><div class=\"ds-row\"><dt>Languages</dt><dd>ES / EN B2</dd></div><div class=\"ds-row\"><dt>Availability</dt><dd>Remote, full or part time</dd></div></dl>",
+      "css": ".ds-manifest { margin: 0; padding: 1.5rem; background: #ff4f00; color: #14213d; font-family: 'Public Sans', Arial, sans-serif; } .ds-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: 0.5rem; border-top: 1px solid #14213d; font-size: 0.9375rem; } .ds-row:last-child { border-bottom: 1px solid #14213d; } .ds-row dt { font-weight: 700; color: color-mix(in srgb, #14213d 92%, #ff4f00); } .ds-row dd { margin: 0; }"
     },
     {
-      "name": "Contents List",
+      "name": "Header Navigation",
       "kind": "nav",
-      "refersTo": "contents-title",
-      "description": "Case-page table of contents: Label title in Graphite, auto-filling ordered list of mono number plus title, closed by a hairline.",
-      "html": "<nav class=\"ds-contents\"><h2 class=\"ds-contents__title\">Contenido</h2><ol class=\"ds-contents__list\"><li><a href=\"#\"><span class=\"ds-contents__no\">1</span> Arquitectura</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">2</span> API</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">3</span> Modelo de datos</a></li><li><a href=\"#\"><span class=\"ds-contents__no\">4</span> Decisiones</a></li></ol></nav>",
-      "css": ".ds-contents { padding-block: 0.75rem; border-bottom: 1px solid var(--hair, #b9b9b1); font-family: var(--font-sans, Archivo, 'Helvetica Neue', Arial, sans-serif); color: var(--ink, #111111); } .ds-contents__title { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; color: var(--ink-2, #3b3b38); } .ds-contents__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.15rem 1.5rem; margin: 0; padding: 0; list-style: none; } .ds-contents__list a { display: block; padding-block: 0.3rem; color: inherit; text-decoration: none; } .ds-contents__list a:hover { text-decoration: underline; } .ds-contents__list a:focus-visible { outline: 2px solid var(--ink, #111111); outline-offset: 3px; } .ds-contents__no { font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size: 0.82em; font-stretch: 87.5%; }"
+      "refersTo": "countdown-tape",
+      "description": "Slim sticky nav with the JZ patch, links, language switch and CV action, over the countdown tape.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-bar\"><a class=\"ds-name\" href=\"#\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 200 200\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"100\" r=\"98\" fill=\"#14213d\"/><circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ff4f00\"/><text x=\"100\" y=\"118\" text-anchor=\"middle\" fill=\"#14213d\" font-weight=\"800\" font-size=\"50\">JZ</text></svg>José Zapata</a><nav class=\"ds-nav\"><a href=\"#\">Missions</a><a href=\"#\">Stack</a><a href=\"#\">Contact</a><span class=\"ds-lang\">ES / English</span></nav><a class=\"ds-cv\" href=\"#\">CV</a></div><div class=\"ds-tape\"><div class=\"ds-tape__fill\"></div><span>Programme · José Zapata</span><span><span class=\"ds-tape__no\">02</span>Missions</span></div></header>",
+      "css": ".ds-header { background: #f1f1ee; color: #14213d; font-family: 'Public Sans', Arial, sans-serif; } .ds-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; min-height: 3.5rem; padding: 0.5rem 1rem; } .ds-name { display: inline-flex; align-items: center; gap: 0.75rem; font-family: 'Anybody', 'Arial Narrow', sans-serif; font-size: 1.125rem; font-stretch: 115%; font-weight: 700; color: inherit; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: 0.5rem 1.5rem; margin-left: auto; font-size: 0.9375rem; font-weight: 500; } .ds-nav a { padding-block: 0.5rem; color: inherit; text-decoration: none; } .ds-nav a:hover { text-decoration: underline; text-decoration-color: #ff4f00; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-lang { padding-left: 1.5rem; border-left: 1px solid color-mix(in srgb, #14213d 18%, transparent); } .ds-cv { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.25rem 1rem; background: #ff4f00; color: #14213d; border: 2px solid #ff4f00; border-radius: 0.25rem; font-size: 0.9375rem; font-weight: 700; text-decoration: none; transition: background-color 160ms ease-out; } .ds-cv:hover { background: #e64600; border-color: #e64600; } .ds-tape { position: relative; display: flex; justify-content: space-between; height: 2.5rem; padding: 0.25rem 1rem 0; background: #e4e5e0 repeating-linear-gradient(90deg, #5b6478 0 1px, transparent 1px 8px) bottom left / 100% 6px no-repeat; border-bottom: 1px solid color-mix(in srgb, #14213d 18%, transparent); font-size: 0.8125rem; color: #3a4560; } .ds-tape__fill { position: absolute; left: 0; bottom: 0; width: 40%; height: 4px; background: #ff4f00; } .ds-tape__no { margin-right: 0.5rem; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 0.75rem; }"
+    },
+    {
+      "name": "Mission Patch",
+      "kind": "custom",
+      "refersTo": "mission-patch",
+      "description": "Authored embroidered patch: ring, stitched dashed border, twill field, inner thread ring, ring lettering, line motif.",
+      "html": "<svg class=\"ds-patch\" width=\"120\" height=\"120\" viewBox=\"0 0 200 200\" aria-hidden=\"true\"><defs><pattern id=\"ds-twill\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#f1f1ee\" stroke-width=\"1.4\" opacity=\"0.16\"/></pattern><path id=\"ds-ring\" d=\"M100 100m-67 0a67 67 0 1 1 134 0a67 67 0 1 1-134 0\"/></defs><circle cx=\"100\" cy=\"100\" r=\"98\" fill=\"#14213d\"/><circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ff4f00\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"url(#ds-twill)\"/><circle cx=\"100\" cy=\"100\" r=\"56\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"1.5\" opacity=\"0.8\"/><g class=\"ds-patch__ring\"><text fill=\"#14213d\" font-weight=\"800\" font-size=\"13\"><textPath href=\"#ds-ring\" textLength=\"412\" lengthAdjust=\"spacing\">LUMORA HEALTH STAFF · JZ-02 · LUMORA HEALTH STAFF · JZ-02 · </textPath></text></g><g fill=\"none\" stroke=\"#14213d\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M89 64h22v25h25v22h-25v25H89v-25H64V89h25Z\"/><path d=\"M52 101h30l8-16 12 34 8-18h38\" stroke=\"#f1f1ee\" stroke-width=\"4\"/></g></svg>",
+      "css": ".ds-patch { display: block; font-family: 'Anybody', 'Arial Narrow', sans-serif; } @media (prefers-reduced-motion: no-preference) { .ds-patch__ring { animation: ds-ring-spin 40s linear infinite; transform-origin: 100px 100px; transform-box: view-box; } } @keyframes ds-ring-spin { to { transform: rotate(360deg); } }"
+    },
+    {
+      "name": "Method Badges",
+      "kind": "chip",
+      "refersTo": "method-get",
+      "description": "Method colour law: one fixed treatment per HTTP verb.",
+      "html": "<p class=\"ds-methods\"><span class=\"ds-m ds-m--get\">GET</span><span class=\"ds-m ds-m--post\">POST</span><span class=\"ds-m ds-m--put\">PUT</span><span class=\"ds-m ds-m--patch\">PATCH</span><span class=\"ds-m ds-m--delete\">DELETE</span></p>",
+      "css": ".ds-methods { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; } .ds-m { display: inline-block; min-width: 4.5rem; padding: 0 0.5rem; border: 1px solid #14213d; border-radius: 0.25rem; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; line-height: 1.5rem; text-align: center; } .ds-m--get { background: #e4e5e0; color: #14213d; } .ds-m--post { background: #14213d; color: #f1f1ee; } .ds-m--put { background: #c9a227; border-color: #c9a227; color: #14213d; } .ds-m--patch { background: transparent; border: 2px solid #c9a227; color: #14213d; } .ds-m--delete { background: #ff4f00; border-color: #ff4f00; color: #14213d; }"
+    },
+    {
+      "name": "Stitched Tag",
+      "kind": "chip",
+      "refersTo": "stitch-tag",
+      "description": "Stack item with a dashed inner outline, like thread sewn inside the edge.",
+      "html": "<span class=\"ds-stitch\">ASP.NET Core <span class=\"ds-dot\"></span></span>",
+      "css": ".ds-stitch { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #e4e5e0; color: #14213d; border-radius: 0.5rem; outline: 1.5px dashed #5b6478; outline-offset: -4px; font-family: 'Public Sans', Arial, sans-serif; font-weight: 600; } .ds-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: radial-gradient(circle, #f1f1ee 0 42%, #14213d 46% 100%); }"
+    },
+    {
+      "name": "Text Link with Spring Arrow",
+      "kind": "custom",
+      "refersTo": "action-outline",
+      "description": "Bold link with a 3px orange underline; its authored arrow springs forward on hover.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">Open mission <svg class=\"ds-arrow\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M13 7H2M6.5 2.5 2 7l4.5 4.5\" transform=\"translate(14 0) scale(-1 1)\"/></svg></a>",
+      "css": ".ds-text-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Public Sans', Arial, sans-serif; font-weight: 700; color: #14213d; text-decoration: underline; text-decoration-color: #ff4f00; text-decoration-thickness: 3px; text-underline-offset: 0.3em; } .ds-arrow { display: inline-block; transition: transform 500ms linear(0, 0.2 5%, 0.62 12%, 0.98 20%, 1.1 28%, 1.07 36%, 1.01 46%, 0.99 58%, 1); } .ds-text-link:hover .ds-arrow { transform: translateX(6px); } .ds-text-link:focus-visible { outline: 2px solid #ff4f00; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-arrow { transition: none; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Component Datasheet",
-    "overview": "The site presents José as a documented part: a manufacturer's datasheet printed on technical paper. Everything a recruiter or engineer needs is laid out as ruled tables, numbered sections and part numbers (JZ-01 to JZ-04), read the way an engineer reads a spec sheet: a title block with the key ratings, a parts table, then one sheet per part with role, endpoints, data model and decisions. The world refuses both the dark editorial dev portfolio (near-black, neon accent, mono eyebrows, aphorism hero) and the light card grid.\n\nDensity is high and calm. Hierarchy comes from rule weight, type width and numbering, not from color, shadow or containers. The palette is paper, ink and a warm grey hairline; one signal orange exists, and it means \"take the action\": download the CV or reach José. Motion is minimal and functional: rows invert to ink as a printed sheet highlights a row, and the running reference strip wipes in its current section.",
+    "northStar": "The Mission Programme",
+    "overview": "The portfolio is mission programme documentation. Each project is a mission with an authored, embroidered circular patch (designators JZ-01 to JZ-04), a crew manifest, and flight rules: the business rules the server enforces. The visitor meets José in an orange launch field, brings one of four patches to the front, opens its mission file, and reads the crew, his role, endpoints, data model and decisions as mission phases before downloading the CV or copying the email.\n\nThe system runs on four fixed materials: international orange used as a field that owns whole regions, mission navy as ink, cool flight-plan paper, and thread gold that belongs to the patches and the hackathon status. Dark mode is a navy panel (#0b1222) with the same orange. Structure comes from ruled rows (manifest, trio, inventory, decision log), not cards. Depth is flat and tonal: no shadows anywhere. Motion is bold and orchestrated: a launch entrance, damped springs on the patches, a scroll-driven countdown tape, and a shared-element morph of the patch from the home into the case page. All of it collapses to instant final states under reduced motion.\n\nExplicitly refused by the direction: the dark editorial developer portfolio, the light card grid, and the previous ruled component datasheet.",
     "keyCharacteristics": [
-      "Warm technical paper with pure ink type and ink rules; no surfaces stacked on surfaces.",
-      "Three rule weights carry all structure: 1px hairline, 2px ink rule, 6px heavy ink rule.",
-      "Archivo on its width axis: expanded for titles, normal for prose, condensed for table headers.",
-      "Martian Mono, condensed, only for part numbers, section numbers, the sheet reference, code and data.",
-      "A sticky ink header with a running reference strip that names the current section.",
-      "Tables are the primary layout device; on narrow screens they become stacked records.",
-      "Square corners everywhere; no shadows anywhere.",
-      "One authored line arrow (1.5 stroke, square caps) for direction; no unicode arrows, no icon set."
+      "Orange is a field (hero left half, case header, contact band, 404), not a sprinkle.",
+      "Circular SVG mission patches are the signature object: stitched dashed border, twill texture, ring lettering, one motif per mission.",
+      "Anybody at wide widths (wdth 112 to 140) carries every heading; Public Sans carries prose; Azeret Mono carries data only.",
+      "Ruled manifest rows and flight-rule placards instead of cards.",
+      "Status palette law: live, hackathon and team each own one fixed treatment.",
+      "Flat: zero box-shadows; depth is the orange field, the paper-2 tone and patches overlapping screenshots.",
+      "Spring-damped motion on the signature interactions; reduced motion gets final states instantly."
     ],
     "rules": [
-      {
-        "name": "The Signal Is An Action Rule",
-        "body": "Signal orange marks only the CV and contact actions (plus the focus ring of an inverted row). It never decorates a heading, a number, a link, a border or an illustration. If more than two orange fills are visible in one viewport, one of them is wrong.",
-        "section": "colors"
-      },
-      {
-        "name": "The Ink Inversion Rule",
-        "body": "Emphasis by state is shown by swapping paper and ink (rows, part-reference chips, selection), not by introducing a new color. A primary action that is not the CV or contact is an ink slab, not orange.",
-        "section": "colors"
-      },
-      {
-        "name": "The Width Carries Rank Rule",
-        "body": "Rank is expressed by the width axis as much as by size: 125% for the name, 118% for section titles, 112% for item titles, 100% for prose, 87.5% for column headers and mono. Don't fake wide or condensed with letter-spacing.",
-        "section": "typography"
-      },
-      {
-        "name": "The Mono Is Data Rule",
-        "body": "Martian Mono sets values (part numbers, section numbers, codes, addresses, paths), never prose, never a label above a heading.",
-        "section": "typography"
-      },
-      {
-        "name": "The Printed Sheet Rule",
-        "body": "If an element needs to stand apart, give it a rule, a grey fill or an ink inversion. Never a shadow, blur, gradient or translucent layer.",
-        "section": "elevation"
-      }
+      { "name": "The Orange Field Rule", "body": "Orange either owns a whole region (a field the full height of a section) or appears as a thin signal of 4px or less (rule, underline, node, focus ring, tape fill, placard border), plus the primary action. It never sets type, and it is never a tint or a gradient. A surface that owns the field gets the `.on-orange` scope, which switches local ink, rules, focus ring, caret and selection to navy.", "section": "colors" },
+      { "name": "The Navy-on-Orange Rule", "body": "Everything on an orange field is navy: text, rules, chips, outline actions. The primary action on orange is the navy action, never orange on orange. Secondary text on orange uses `on-orange-2`, never opacity.", "section": "colors" },
+      { "name": "The Status Palette Law", "body": "Each status owns one fixed treatment and nothing else wears it: live is a solid ink pill (navy in light, near-white in dark; solid navy on orange), hackathon is a solid gold pill with navy text, team is a transparent pill with a 1px ink-2 border at weight 500. Solid fills and borders only; stitching stays inside the patches. Hackathon is assigned in code (HAVEN and Lumora), not by copy. The authorship marker (mine) is not a status: ink text (Public Sans 0.75rem, 600) with a leading 0.5rem solid orange square node, the same node as the active rail phase, no pill, no background, no border; the node is navy on orange.", "section": "colors" },
+      { "name": "The Method Colour Law", "body": "Each HTTP verb has one fixed badge: GET paper-2 with ink border, POST solid navy (dark theme: cream-tinted panel with cream border), PUT solid gold, PATCH gold 2px outline, DELETE solid orange. A verb never changes treatment between tables.", "section": "colors" },
+      { "name": "The Same Orange Rule", "body": "Dark mode changes paper and ink only; orange, navy, gold and cream are the same in both themes.", "section": "colors" },
+      { "name": "The Mono Is Data Rule", "body": "Azeret Mono marks data only: designators (JZ-01), section and rule numbers, figure numbers, email addresses, URLs, paths. Never a heading, never a label, never decoration.", "section": "typography" },
+      { "name": "The Wide Display Rule", "body": "Every heading is Anybody at 800 (700 for the small subtitle tier) with a width axis of 112% or more. Prose never uses Anybody.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Nothing casts a shadow. To lift something, overlap it (patches) or change its field (orange, paper-2).", "section": "elevation" }
     ],
     "dos": [
-      "Do build every new section as a numbered block: a Headline on a 2px ink rule with the mono section number, a 38rem caption, then a ruled table, entries or figures.",
-      "Do put lists of comparable things (parts, endpoints, entities, contact channels, stack) in ruled tables, with `data-label` on every cell so they stack on narrow screens.",
-      "Do use the three rule weights (1px hairline, 2px ink, 6px ink) as the only structural devices.",
-      "Do set part numbers, section numbers, addresses, paths and identifiers in Martian Mono at 87.5% width.",
-      "Do express rank with Archivo's width axis (125 / 118 / 112 / 100 / 87.5) alongside size.",
-      "Do show hover and focus on rows and chips by inverting to ink.",
-      "Do keep text on paper in Ink, Graphite or Pencil Grey; keep Hairline Grey for dividers only.",
-      "Do continue the section count through closing blocks (All parts, Contact) so every block on a page has a number.",
-      "Do draw direction with the authored line arrow (1.5 stroke, left or out) and give every page, the 404 included, the header bar and reference strip."
+      "Do give orange whole regions (the launch half, the case head, the contact band, the 404) and scope them with `.on-orange` so ink, rules, focus and selection turn navy.",
+      "Do use the navy action as the primary action on an orange field and the orange action on paper.",
+      "Do keep each status in its one fixed treatment: live solid ink, hackathon solid gold, team outlined.",
+      "Do set every heading in Anybody 800 at wdth 112% or wider, prose in Public Sans, and data in Azeret Mono.",
+      "Do build structure from ruled rows (1px ink) and placards, with 8px-module spacing.",
+      "Do animate the signature moments with damped springs (CSS `--spring` linear() curve, or stiffness 260 / damping 30 in Motion), and gate every entrance and reveal behind `prefers-reduced-motion: no-preference`.",
+      "Do keep the countdown tape fill under reduced motion: it is progress, not motion.",
+      "Do give every new mission its own authored patch scheme and motif, readable at 48px."
     ],
     "donts": [
-      "Don't use Signal Orange for anything except the CV and contact actions and the focus ring of an inverted row.",
-      "Don't add shadows, gradients, blur, translucency or rounded corners.",
-      "Don't wrap content in cards or tiles; use rows, cells and hairlines.",
-      "Don't put mono eyebrow labels above headings, or set prose in mono.",
-      "Don't drift toward the dark editorial dev portfolio (near-black page, neon accent, aphorism hero) or the light card grid.",
-      "Don't add a second accent color or tint the paper.",
-      "Don't use unicode arrows (←, ↗, →) or an icon set; the one authored arrow is the only glyph."
+      "Don't set text in orange, tint orange, or put orange in a gradient.",
+      "Don't put a solid gold pill on anything but the hackathon status.",
+      "Don't use Azeret Mono for headings, labels or decoration.",
+      "Don't add shadows, glows or card containers; overlap or change field instead.",
+      "Don't use uppercase small labels or eyebrows above headings.",
+      "Don't change orange, navy, gold or cream between themes; only paper and ink move.",
+      "Don't add motion that runs under reduced motion, apart from the tape fill.",
+      "Don't fall back to the light card grid, the dark editorial portfolio, or the ruled datasheet this system replaced."
     ]
   }
 }

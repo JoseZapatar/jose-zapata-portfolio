@@ -22,7 +22,7 @@ export default function CopyEmail({ email, labels }: CopyEmailProps) {
 
   return (
     <>
-      <button type="button" onClick={copy} className="action action--small action--ink">
+      <button type="button" onClick={copy} className="action action--outline">
         {state === "copied" ? labels.copied : labels.copy}
       </button>
       <span role="status" className="copy-status">
