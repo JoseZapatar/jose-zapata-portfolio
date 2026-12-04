@@ -12,9 +12,11 @@ type SiteHeaderProps = {
   lang: Locale;
   t: Dictionary;
   reference: string;
+  // Case pages carry their own contact block, so the nav link stays on the page.
+  contactHref?: string;
 };
 
-export default function SiteHeader({ lang, t, reference }: SiteHeaderProps) {
+export default function SiteHeader({ lang, t, reference, contactHref }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <div className="site-header__bar">
@@ -25,11 +27,11 @@ export default function SiteHeader({ lang, t, reference }: SiteHeaderProps) {
           <nav aria-label={lang === "es" ? "Principal" : "Main"} className="site-header__nav">
             <Link href={`/${lang}#partes`}>{t.nav.parts}</Link>
             <Link href={`/${lang}#stack`}>{t.nav.stack}</Link>
-            <Link href={`/${lang}#contacto`}>{t.nav.contact}</Link>
+            <Link href={contactHref ?? `/${lang}#contacto`}>{t.nav.contact}</Link>
             <LangSwitch lang={lang} label={t.nav.switchLabel} text={t.nav.switchTo} />
             <ThemeToggle toDark={t.nav.themeToDark} toLight={t.nav.themeToLight} />
           </nav>
-          <a href={siteConfig.resume[lang]} download className="action site-header__cv">
+          <a href={siteConfig.resume[lang]} target="_blank" rel="noopener" className="action site-header__cv">
             {t.nav.cv}
           </a>
         </div>

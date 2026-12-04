@@ -96,11 +96,19 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const figures = detail.gallery.filter((item) => item.image !== project.image);
   const apiGroups = detail.apiEndpoints.filter((group) => group.endpoints.length);
   const entities = detail.databaseModel.entities;
+  const chip = (
+    <span className="mine-chip">
+      {c.mineChip}
+      <span className="visually-hidden"> {c.mine}</span>
+    </span>
+  );
+  const challengesMine = detail.challenges.some((item) => item.mine);
+  const apiMine = apiGroups.some((group) => group.endpoints.some((item) => item.mine));
+  const entitiesMine = entities.some((item) => item.mine);
 
   // Sections only exist when their data does, so numbering is computed from what renders.
   const sections = [
     { id: "descripcion", title: c.sections.summary, show: true },
-    { id: "contexto", title: c.sections.context, show: true },
     { id: "reglas", title: c.sections.rules, show: detail.challenges.length > 0 },
     { id: "arquitectura", title: c.sections.architecture, show: detail.architecture.layers.length > 0 },
     { id: "api", title: c.sections.api, show: apiGroups.length > 0 },
@@ -130,13 +138,13 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const hero = project.image ? pngSize(project.image) : null;
   const links = [
     ...(project.demoUrl ? [{ label: c.liveDemo, href: project.demoUrl }] : []),
-    { label: repoLabel(project.frontendUrl, c.frontendCode, c.teamRepo), href: project.frontendUrl },
-    { label: repoLabel(project.backendUrl, c.backendCode, c.teamRepo), href: project.backendUrl },
+    { label: repoLabel(project.frontendUrl, project.frontendLabel ?? c.frontendCode, c.teamRepo), href: project.frontendUrl },
+    { label: repoLabel(project.backendUrl, project.backendLabel ?? c.backendCode, c.teamRepo), href: project.backendUrl },
   ];
 
   return (
     <>
-      <SiteHeader lang={lang} t={t} reference={`${part.number} · ${project.title}`} />
+      <SiteHeader lang={lang} t={t} reference={`${part.number} · ${project.title}`} contactHref="#contacto" />
 
       <main id="contenido" className="sheet">
         <Link href={`/${lang}#partes`} className="back-link">
@@ -155,15 +163,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             <caption className="visually-hidden">{c.facts}</caption>
             <tbody>
               <tr>
-                <th scope="row">{c.sheet}</th>
+                <th scope="row">{c.part}</th>
                 <td className="mono">{part.number}</td>
               </tr>
-              {project.role ? (
-                <tr>
-                  <th scope="row">{c.role}</th>
-                  <td>{project.role}</td>
-                </tr>
-              ) : null}
               <tr>
                 <th scope="row">{c.status}</th>
                 <td>{part.status[lang]}</td>
@@ -203,16 +205,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 </a>
               </li>
             ))}
-            <li>
-              <a href="#todas-las-partes">
-                <span className="mono">{sections.length + 1}</span> {c.otherParts}
-              </a>
-            </li>
-            <li>
-              <a href="#contacto">
-                <span className="mono">{sections.length + 2}</span> {c.contactHeading}
-              </a>
-            </li>
           </ol>
         </nav>
 
@@ -229,7 +221,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               />
             </a>
             <figcaption>
-              <span className="mono">{c.figure} 1</span> {project.title}
+              <span className="mono">{c.figure} 1</span> {project.imageCaption ?? project.title}
             </figcaption>
           </figure>
         ) : null}
@@ -238,6 +230,12 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           {title("descripcion")}
           <table className="ruled trio">
             <tbody>
+              {project.role ? (
+                <tr>
+                  <th scope="row">{c.role}</th>
+                  <td>{project.role}</td>
+                </tr>
+              ) : null}
               {(["problem", "decision", "result"] as const).map((key) => (
                 <tr key={key}>
                   <th scope="row">{c.trio[key]}</th>
@@ -250,33 +248,24 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </tr>
             </tbody>
           </table>
-        </section>
-
-        <section {...heading("contexto")}>
-          {title("contexto")}
-          <div className="two-col">
-            <div>
-              <h3 className="sub-title">{c.problem}</h3>
-              <p className="prose">{project.problem}</p>
-            </div>
-            <div>
-              <h3 className="sub-title">{c.solution}</h3>
-              <p className="prose">{project.solution}</p>
-            </div>
-          </div>
+          <p className="prose">{project.solution}</p>
         </section>
 
         {detail.challenges.length ? (
           <section {...heading("reglas")}>
             {title("reglas")}
+            {challengesMine ? <p className="block__caption">{c.mineNote}</p> : null}
             <ol className="entries">
               {detail.challenges.map((challenge, index) => (
                 <li key={challenge.title} className="entry" id={`regla-${index + 1}`}>
-                  <span className="entry__no mono">
+                  <a href={`#regla-${index + 1}`} className="entry__no mono">
                     {number("reglas")}.{index + 1}
-                  </span>
+                  </a>
                   <div className="entry__body">
-                    <h3 className="entry__title">{challenge.title}</h3>
+                    <h3 className="entry__title">
+                      {challenge.title}
+                      {challenge.mine ? chip : null}
+                    </h3>
                     <dl className="entry__pairs">
                       <dt>{c.problem}</dt>
                       <dd>{challenge.problem}</dd>
@@ -323,11 +312,18 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         {apiGroups.length ? (
           <section {...heading("api")}>
             {title("api")}
+            {apiMine ? <p className="block__caption">{c.mineNote}</p> : null}
             {apiGroups.map((group) => (
               <table key={group.group} className="ruled api-table">
                 <caption>
                   <strong>{group.group}</strong> {group.description}
                 </caption>
+                <colgroup>
+                  <col className="api-table__col-method" />
+                  <col className="api-table__col-route" />
+                  <col className="api-table__col-access" />
+                  <col />
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col">{c.method}</th>
@@ -344,6 +340,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                       </td>
                       <td data-label={c.route} className="mono api-table__path" translate="no">
                         {routeWithBreaks(endpoint.path)}
+                        {endpoint.mine ? chip : null}
                       </td>
                       <td data-label={c.access}>{c.accessLabels[endpoint.access]}</td>
                       <td data-label={c.description}>{endpoint.description}</td>
@@ -358,13 +355,17 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         {entities.length ? (
           <section {...heading("datos")}>
             {title("datos")}
-            <p className="block__caption">{detail.databaseModel.description}</p>
+            <p className="block__caption">
+              {detail.databaseModel.description}
+              {entitiesMine ? ` ${c.mineNote}` : ""}
+            </p>
             <div className="entities">
               {entities.map((entity) => (
                 <table key={entity.name} className="ruled entity">
                   <caption>
                     <span className="mono" translate="no">
                       {entity.name}
+                      {entity.mine ? chip : null}
                     </span>
                     <span className="entity__desc">{entity.description}</span>
                   </caption>
@@ -388,7 +389,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   {detail.databaseModel.relationships.map((relation) => (
                     <li key={`${relation.from}-${relation.to}-${relation.label}`}>
                       <span className="mono" translate="no">
-                        {relation.from} → {relation.to}
+                        {relation.from} <Arrow direction="right" /> <span className="visually-hidden">{c.relationTo} </span>
+                        {relation.to}
                       </span>
                       <span>{relation.label}</span>
                     </li>
@@ -453,10 +455,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             {title("aprendizajes")}
             <ol className="entries entries--compact">
               {detail.lessons.map((lesson, index) => (
-                <li key={lesson} className="entry">
-                  <span className="entry__no mono">
+                <li key={lesson} className="entry" id={`aprendizaje-${index + 1}`}>
+                  <a href={`#aprendizaje-${index + 1}`} className="entry__no mono">
                     {number("aprendizajes")}.{index + 1}
-                  </span>
+                  </a>
                   <p className="prose entry__body">{lesson}</p>
                 </li>
               ))}
@@ -490,7 +492,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                         </span>
                       ) : (
                         <Link href={`/${lang}/projects/${item.slug}`} className="row-link__target">
-                          {item.title}
+                          {item.title} <Arrow direction="right" />
                         </Link>
                       )}
                     </td>
@@ -502,7 +504,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </table>
         </nav>
 
-        <ContactBlock lang={lang} t={t} number={String(sections.length + 2)} heading={c.contactHeading} />
+        <ContactBlock lang={lang} t={t} number={String(sections.length + 2)} heading={t.contact.heading} />
       </main>
 
       <SiteFooter t={t} />

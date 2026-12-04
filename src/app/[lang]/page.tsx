@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import Arrow from "@/components/sheet/Arrow";
 import ContactBlock from "@/components/sheet/ContactBlock";
 import SiteFooter from "@/components/sheet/SiteFooter";
 import SiteHeader from "@/components/sheet/SiteHeader";
@@ -22,6 +23,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     projects
       .filter((project) => project.technologies.includes(technology))
       .map((project) => ({ slug: project.slug, number: getPart(project.slug).number, title: project.title }));
+
+  const unlinked = stack.some((group) => group.items.some((item) => usedIn(item.name).length === 0));
 
   return (
     <>
@@ -110,12 +113,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                           aria-label={`${t.parts.open} ${project.title}`}
                         >
                           {project.title}
+                          {" "}
+                          <Arrow direction="right" />
                         </Link>
                       </div>
                     </td>
                     <td data-label={t.parts.columns.rule}>{part.rule[lang]}</td>
                     <td data-label={t.parts.columns.stack} className="parts-table__stack">
-                      {project.technologies.slice(0, 3).join(" · ")}
+                      {project.technologies.map((technology, index) => (
+                        <span key={technology}>
+                          {index > 0 ? " · " : ""}
+                          <span className="nowrap">{technology}</span>
+                        </span>
+                      ))}
                     </td>
                     <td data-label={t.parts.columns.status}>{part.status[lang]}</td>
                   </tr>
@@ -136,7 +146,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="sec-no">2</span>
             {t.stack.heading}
           </h2>
-          <p className="block__caption">{t.stack.caption}</p>
+          <p className="block__caption">
+            {t.stack.caption} {projects.map((project) => `${getPart(project.slug).number} ${project.title}`).join(" · ")}
+          </p>
           <table className="ruled stack-table">
             <thead>
               <tr>
@@ -157,14 +169,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                             <span className="stack-list__name">{item.name}</span>
                             {item.learning ? <span className="note"> ({t.stack.learning})</span> : null}
                             {parts.map((part) => (
-                              <Link
-                                key={part.slug}
-                                href={`/${lang}/projects/${part.slug}`}
-                                className="stack-list__ref"
-                                aria-label={`${part.number}, ${part.title}`}
-                              >
+                              <span key={part.slug} className="stack-list__ref">
                                 {part.number}
-                              </Link>
+                                <span className="visually-hidden"> {part.title}</span>
+                              </span>
                             ))}
                           </li>
                         );
@@ -175,6 +183,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               ))}
             </tbody>
           </table>
+          {unlinked ? <p className="stack-note">{t.stack.noPart}</p> : null}
         </section>
 
         <ContactBlock lang={lang} t={t} number="3" heading={t.contact.heading} />

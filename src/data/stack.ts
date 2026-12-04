@@ -11,12 +11,12 @@ export type StackItem = {
 export const stack: { category: Category; items: StackItem[] }[] = [
   {
     category: "backend",
-    items: [{ name: "ASP.NET Core" }, { name: "FastAPI" }, { name: "REST API" }, { name: "Entity Framework Core" }],
+    items: [{ name: "ASP.NET Core" }, { name: "FastAPI" }, { name: "Entity Framework Core" }],
   },
   {
     category: "data",
     items: [
-      { name: "SQL Server" },
+      { name: "SQL Server" },
       { name: "PostgreSQL" },
       { name: "MongoDB" },
       { name: "SQLite" },

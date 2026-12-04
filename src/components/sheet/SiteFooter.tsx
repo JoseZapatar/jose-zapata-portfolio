@@ -5,7 +5,7 @@ export default function SiteFooter({ t }: { t: Dictionary }) {
     <footer className="site-footer">
       <div className="sheet site-footer__inner">
         <span>{t.footer}</span>
-        <span className="mono">JZ · 2026</span>
+        <span>{t.updated}</span>
       </div>
     </footer>
   );

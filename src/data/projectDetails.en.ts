@@ -87,35 +87,25 @@ export const projectDetails: ProjectDetail[] = [
                         "UsuarioId",
                         "RolId",
                         "Nombre",
-                        "Correo",
+                        "Email",
                         "PasswordHash",
                         "Activo",
                     ],
                 },
                 {
-                    name: "Agentes",
+                    name: "AgenteCertificaciones",
                     description:
-                        "Holds the legal information of a user who requests authorization to offer trips.",
+                        "Stores a user’s certification request to publish trips: legal data, documents and the review result.",
                     fields: [
-                        "AgenteId",
+                        "AgenteCertificacionId",
                         "UsuarioId",
-                        "NombreLegal",
-                        "NumeroCedula",
+                        "Cedula",
                         "NumeroLicencia",
-                        "EstadoCertificacionId",
+                        "DocumentoCedulaUrl",
+                        "DocumentoLicenciaUrl",
+                        "Estado",
                     ],
-                },
-                {
-                    name: "DocumentosAgente",
-                    description:
-                        "Records the files used to verify the agent’s identity and license.",
-                    fields: [
-                        "DocumentoAgenteId",
-                        "AgenteId",
-                        "TipoDocumento",
-                        "RutaArchivo",
-                        "FechaCarga",
-                    ],
+                    mine: true,
                 },
                 {
                     name: "Viajes",
@@ -123,13 +113,13 @@ export const projectDetails: ProjectDetail[] = [
                         "Represents the packages published by certified agents.",
                     fields: [
                         "ViajeId",
-                        "AgenteId",
+                        "PublicadoPorUsuarioId",
                         "DestinoId",
                         "TipoViajeId",
                         "Titulo",
                         "Descripcion",
                         "Precio",
-                        "EstadoViajeId",
+                        "EstadoPublicacion",
                     ],
                 },
                 {
@@ -139,8 +129,8 @@ export const projectDetails: ProjectDetail[] = [
                     fields: [
                         "DisponibilidadId",
                         "ViajeId",
-                        "FechaSalida",
-                        "FechaRegreso",
+                        "Fecha",
+                        "FechaRetorno",
                         "CuposDisponibles",
                         "Activo",
                     ],
@@ -157,18 +147,18 @@ export const projectDetails: ProjectDetail[] = [
                         "FechaReserva",
                         "CantidadPersonas",
                         "PrecioUnitario",
-                        "PrecioTotal",
+                        "Total",
                     ],
                 },
                 {
-                    name: "Pasajeros",
+                    name: "PasajerosReserva",
                     description:
                         "Stores the people associated with a booking.",
                     fields: [
                         "PasajeroId",
                         "ReservaId",
                         "NombreCompleto",
-                        "DocumentoIdentidad",
+                        "Documento",
                         "FechaNacimiento",
                     ],
                 },
@@ -186,15 +176,42 @@ export const projectDetails: ProjectDetail[] = [
                     ],
                 },
                 {
-                    name: "HistorialReserva",
+                    name: "SolicitudesReembolso",
+                    description:
+                        "Records each refund request for a booking, with the requested amount, the approved amount and the resolution.",
+                    fields: [
+                        "SolicitudReembolsoId",
+                        "ReservaId",
+                        "Estado",
+                        "MontoSolicitado",
+                        "MontoAprobado",
+                        "FechaResolucion",
+                    ],
+                    mine: true,
+                },
+                {
+                    name: "ReagendamientosReserva",
+                    description:
+                        "Stores each time a booking was moved from one date to another of the same trip.",
+                    fields: [
+                        "ReagendamientoReservaId",
+                        "ReservaId",
+                        "DisponibilidadAnteriorId",
+                        "DisponibilidadNuevaId",
+                        "FechaReagendamiento",
+                    ],
+                    mine: true,
+                },
+                {
+                    name: "HistorialEstadoReserva",
                     description:
                         "Records every status transition made on the booking.",
                     fields: [
-                        "HistorialReservaId",
+                        "HistorialId",
                         "ReservaId",
                         "EstadoAnteriorId",
                         "EstadoNuevoId",
-                        "UsuarioResponsableId",
+                        "UsuarioId",
                         "Motivo",
                         "FechaCambio",
                     ],
@@ -203,18 +220,12 @@ export const projectDetails: ProjectDetail[] = [
             relationships: [
                 {
                     from: "Usuarios",
-                    to: "Agentes",
+                    to: "AgenteCertificaciones",
                     label:
-                        "A user can request certification and become an authorized agent.",
+                        "A user requests certification to become an authorized agent.",
                 },
                 {
-                    from: "Agentes",
-                    to: "DocumentosAgente",
-                    label:
-                        "Each agent can attach several supporting documents.",
-                },
-                {
-                    from: "Agentes",
+                    from: "Usuarios",
                     to: "Viajes",
                     label:
                         "A certified agent can publish and manage multiple trips.",
@@ -239,7 +250,7 @@ export const projectDetails: ProjectDetail[] = [
                 },
                 {
                     from: "Reservas",
-                    to: "Pasajeros",
+                    to: "PasajerosReserva",
                     label:
                         "A booking contains one or more passengers.",
                 },
@@ -251,9 +262,21 @@ export const projectDetails: ProjectDetail[] = [
                 },
                 {
                     from: "Reservas",
-                    to: "HistorialReserva",
+                    to: "HistorialEstadoReserva",
                     label:
                         "Each status change creates a traceability record.",
+                },
+                {
+                    from: "Reservas",
+                    to: "SolicitudesReembolso",
+                    label:
+                        "A paused or rescheduled booking can have refund requests; only one active at a time.",
+                },
+                {
+                    from: "Reservas",
+                    to: "ReagendamientosReserva",
+                    label:
+                        "Each time a booking is rescheduled, the previous and the new date are stored.",
                 },
             ],
         },
@@ -305,6 +328,7 @@ export const projectDetails: ProjectDetail[] = [
                         description:
                             "Checks whether the user has a certification request and returns its status, the submitted data and the rejection reason.",
                         access: "Autenticado",
+                        mine: true,
                     },
                     {
                         method: "POST",
@@ -312,6 +336,7 @@ export const projectDetails: ProjectDetail[] = [
                         description:
                             "Submits a request with legal name, national ID, license number and attached documents via multipart/form-data.",
                         access: "Autenticado",
+                        mine: true,
                     },
                 ],
             },
@@ -393,6 +418,61 @@ export const projectDetails: ProjectDetail[] = [
                 ],
             },
             {
+                group: "Rescheduling and refunds",
+                description:
+                    "When a trip is paused, a traveler with a booking can move it to another date of the same trip or ask for a refund, and an administrator reviews each request.",
+                endpoints: [
+                    {
+                        method: "POST",
+                        path: "/api/Reservas/{reservaId}/reagendar",
+                        description:
+                            "Moves a paused booking to another date of the same trip: returns the seats to the previous date, deducts them from the new one, records the move and notifies the traveler.",
+                        access: "Autenticado",
+                        mine: true,
+                    },
+                    {
+                        method: "POST",
+                        path: "/api/Reservas/{reservaId}/reembolso",
+                        description:
+                            "Creates a refund request for a paused or rescheduled booking, using the amount paid as the reference, and notifies the traveler.",
+                        access: "Autenticado",
+                        mine: true,
+                    },
+                    {
+                        method: "GET",
+                        path: "/api/Reembolsos",
+                        description:
+                            "Lists refund requests for the administrator to review.",
+                        access: "Administrador",
+                        mine: true,
+                    },
+                    {
+                        method: "GET",
+                        path: "/api/Reembolsos/{solicitudId}",
+                        description:
+                            "Gets the detail of a refund request.",
+                        access: "Administrador",
+                        mine: true,
+                    },
+                    {
+                        method: "PUT",
+                        path: "/api/Reembolsos/{solicitudId}/resolver",
+                        description:
+                            "Approves, rejects or processes a refund request inside a transaction.",
+                        access: "Administrador",
+                        mine: true,
+                    },
+                    {
+                        method: "PUT",
+                        path: "/api/PublicacionesViajes/{viajeId}/estado",
+                        description:
+                            "Pauses or reactivates a trip; when pausing, it notifies the travelers with a booking.",
+                        access: "Autenticado",
+                        mine: true,
+                    },
+                ],
+            },
+            {
                 group: "Availability",
                 description:
                     "Operations related to the dates and seats available for each trip.",
@@ -437,6 +517,7 @@ export const projectDetails: ProjectDetail[] = [
             },
             {
                 title: "Validating agent certification",
+                mine: true,
                 problem:
                     "The platform must not let just any user publish and sell trips without proving they have a legal identity and a license to operate as an agent.",
                 solution:
@@ -487,6 +568,7 @@ export const projectDetails: ProjectDetail[] = [
             },
             {
                 title: "Rescheduling without losing consistency",
+                mine: true,
                 problem:
                     "Moving a booking to another date requires returning the previous seats, validating the new availability and deducting seats from the new date.",
                 solution:
@@ -500,6 +582,7 @@ export const projectDetails: ProjectDetail[] = [
             },
             {
                 title: "Controlling refund requests",
+                mine: true,
                 problem:
                     "A booking must not generate multiple active refund requests or request invalid amounts.",
                 solution:
@@ -514,24 +597,28 @@ export const projectDetails: ProjectDetail[] = [
 
         decisions: [
             {
-                question: "Why React?",
+                question:
+                    "Which states can a refund go through?",
                 answer:
-                    "It made it possible to build a modular, reusable interface, splitting navigation, forms, trip cards and booking processes into independent components.",
+                    "Only Pendiente to Aprobada or Rechazada, and Aprobada to Procesada; Procesada is final. The approved amount must be greater than zero and cannot exceed the requested one. When resolving, the request, the booking, the history and the notification are saved in a single transaction and, if anything fails, everything is rolled back; the seats are returned (never above the total seats) when the refund moves to Procesada. An invalid transition returns 400.",
             },
             {
-                question: "Why ASP.NET Core?",
+                question:
+                    "When can a refund be requested?",
                 answer:
-                    "It provides a solid foundation for building REST APIs, applying dependency injection, validation and authentication, and keeping a clear separation between controllers, services and data access.",
+                    "Only if the booking is paused or rescheduled and has no other pending, approved or processed request; a rejected one does not block a new request. If no payment was recorded, the reference amount is the booking total. It returns 400 with a code for each case (RESERVA_NO_VALIDA, REEMBOLSO_DUPLICADO, MONTO_REEMBOLSO_INVALIDO).",
             },
             {
-                question: "Why SQL Server?",
+                question:
+                    "Where is an agent’s certification checked?",
                 answer:
-                    "The system needs consistent relationships between users, trips, availability, bookings and statuses. SQL Server enforces referential integrity and supports structured queries.",
+                    "On the server, when publishing: even before validating the form, the API requires an approved, active certification and returns 403 (AGENTE_NO_CERTIFICADO); the administrator is exempt. When requesting certification, the ID number and the license cannot belong to another user (a check in code plus unique indexes in the database) and documents are limited by extension and to 5 MB.",
             },
             {
-                question: "Why JWT?",
+                question:
+                    "What happens to the seats when a trip is paused?",
                 answer:
-                    "JWT protects the endpoints and keeps authentication decoupled between the deployed frontend and the API.",
+                    "Pausing does not touch the seats: a paused booking keeps them on its original date, so the traveler does not lose their place if the trip is reactivated. Seats move when rescheduling, inside a transaction: they return to the previous date and are deducted from the new one, which must belong to the same trip, be in the future, be active and have enough seats.",
             },
         ],
 
@@ -932,7 +1019,7 @@ export const projectDetails: ProjectDetail[] = [
                         path: "/api/AdoptionRequests",
                         description:
                             "Creates a request for an available pet and prevents the same adopter from creating duplicate pending requests.",
-                        access: "Autenticado",
+                        access: "Público",
                     },
                     {
                         method: "PUT",
@@ -940,6 +1027,7 @@ export const projectDetails: ProjectDetail[] = [
                         description:
                             "Approves a request, marks the pet as adopted and cancels the other related pending requests.",
                         access: "Administrador",
+                        mine: true,
                     },
                     {
                         method: "PUT",
@@ -1004,6 +1092,7 @@ export const projectDetails: ProjectDetail[] = [
 
             {
                 title: "Keeping pet availability accurate",
+                mine: true,
                 problem:
                     "A pet cannot be adopted by more than one user, even when there are several pending requests.",
                 solution:
@@ -1069,6 +1158,7 @@ export const projectDetails: ProjectDetail[] = [
 
             {
                 title: "Protecting the API from external access",
+                mine: true,
                 problem:
                     "External applications had to be prevented from consuming the API without authorization.",
                 solution:
@@ -1084,45 +1174,21 @@ export const projectDetails: ProjectDetail[] = [
         decisions: [
             {
                 question:
-                    "Why split the frontend and backend into separate repositories?",
+                    "Why is approving a request a single transaction?",
                 answer:
-                    "The split allows independent development and deployment cycles, reduces coupling and makes it easier for other clients to consume the API in the future.",
+                    "Approving changes three things: the request becomes Aprobada with who reviewed it and when, the pet becomes adopted, and the other pending requests for that pet are cancelled with a note that explains why. They run in one transaction so a pet is never left adopted with open requests; the response says how many were cancelled. Only a pending request can be approved.",
             },
             {
                 question:
-                    "Why use React Query to handle remote data?",
+                    "Why an API Key on top of the JWT?",
                 answer:
-                    "React Query centralizes queries, caching, revalidation and loading states, avoiding duplicated API-fetching logic on every page.",
+                    "The API Key (X-API-KEY header) is checked before authentication, so only the project’s frontend can call the API, and the JWT then decides what each user can do. The CORS preflight, Swagger, the public catalog of available pets and image reads are exempt. Without a key it returns 401; with a wrong key, 403.",
             },
             {
                 question:
-                    "Why use Zustand alongside React Query?",
+                    "How does the API respond to an unhandled error?",
                 answer:
-                    "React Query handles server state, while Zustand holds global client information, mainly the session and the authenticated user’s data.",
-            },
-            {
-                question:
-                    "Why implement DTOs in the API?",
-                answer:
-                    "DTOs avoid exposing persistence entities directly, control the data sent and received and keep contracts with the frontend more stable.",
-            },
-            {
-                question:
-                    "Why combine JWT with an API Key?",
-                answer:
-                    "JWT identifies and authorizes the user, while the API Key limits which applications can consume the service. The two measures protect different levels of access.",
-            },
-            {
-                question:
-                    "Why are adoption rules validated in the backend?",
-                answer:
-                    "Critical validations must run in the API to prevent duplicate requests, conflicting adoptions or invalid status changes, even though the frontend also validates for the user experience.",
-            },
-            {
-                question:
-                    "Why split the controllers by module?",
-                answer:
-                    "Separating authentication, pets, adoptions, catalogs, recommendations and auditing makes maintenance easier and lets each module evolve with less impact on the others.",
+                    "A middleware wraps the rest of the pipeline: any unhandled exception returns 500 with a JSON { message } holding the exception message, and never the stack trace, so internal details do not leak.",
             },
         ],
 
@@ -1236,6 +1302,231 @@ export const projectDetails: ProjectDetail[] = [
             "A regression test gives more confidence when you confirm it fails without the fix.",
             "Dates break in the details, such as times shown in UTC or a date picker that selected one day earlier.",
         ],
+
+        databaseModel: {
+            title: "Core entities in Lumora",
+            description: "PostgreSQL tables of the clinical module: records, consultations, diagnoses and prescriptions.",
+            entities: [
+                {
+                    name: "expedientes",
+                    description: "One record per patient, with soft delete. A partial unique index allows only one active record per patient.",
+                    fields: [
+                        "id",
+                        "paciente_id",
+                        "numero_expediente",
+                        "estado_expediente_id",
+                        "deleted_at"
+                    ]
+                },
+                {
+                    name: "consultas_medicas",
+                    description: "A patient’s consultations with a professional. Soft delete.",
+                    fields: [
+                        "id",
+                        "expediente_id",
+                        "paciente_id",
+                        "profesional_id",
+                        "fecha_consulta"
+                    ]
+                },
+                {
+                    name: "diagnosticos",
+                    description: "Diagnoses that come out of a consultation.",
+                    fields: [
+                        "id",
+                        "consulta_id",
+                        "expediente_id",
+                        "profesional_id",
+                        "descripcion",
+                        "created_at"
+                    ]
+                },
+                {
+                    name: "recetas",
+                    description: "Prescriptions issued by a professional. The consultation is optional.",
+                    fields: [
+                        "id",
+                        "paciente_id",
+                        "profesional_id",
+                        "consulta_id",
+                        "fecha_emision"
+                    ]
+                },
+                {
+                    name: "detalles_receta",
+                    description: "Lines of a prescription.",
+                    fields: [
+                        "id",
+                        "receta_id",
+                        "medicamento_id",
+                        "dosis",
+                        "frecuencia",
+                        "duracion_dias"
+                    ]
+                },
+                {
+                    name: "medicamentos",
+                    description: "Medication catalog.",
+                    fields: [
+                        "id",
+                        "nombre",
+                        "nombre_generico",
+                        "concentracion"
+                    ]
+                }
+            ],
+            relationships: [
+                {
+                    from: "expedientes",
+                    to: "consultas_medicas",
+                    label: "A record gathers the patient’s consultations."
+                },
+                {
+                    from: "consultas_medicas",
+                    to: "diagnosticos",
+                    label: "Each diagnosis comes from a consultation."
+                },
+                {
+                    from: "consultas_medicas",
+                    to: "recetas",
+                    label: "A prescription can be linked to the consultation that originated it, for the same patient and professional."
+                },
+                {
+                    from: "recetas",
+                    to: "detalles_receta",
+                    label: "A prescription has several lines, which are deleted with it."
+                },
+                {
+                    from: "medicamentos",
+                    to: "detalles_receta",
+                    label: "Each line points to a medication in the catalog."
+                }
+            ]
+        },
+
+        apiEndpoints: [
+            {
+                group: "Records",
+                description: "Creating and editing the medical record. They require the clinica:manage permission and an active affiliation with a verified license.",
+                endpoints: [
+                    {
+                        method: "POST",
+                        path: "/api/v1/expedientes",
+                        description: "Creates the record. Only one can be active per patient.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "PATCH",
+                        path: "/api/v1/expedientes/{id}",
+                        description: "Updates the record. Requires a relationship with the patient.",
+                        access: "Personal clínico"
+                    }
+                ]
+            },
+            {
+                group: "Consultations and diagnoses",
+                description: "Consultations, clinical notes and diagnoses. They require the clinica:manage permission and an active affiliation with a verified license.",
+                endpoints: [
+                    {
+                        method: "POST",
+                        path: "/api/v1/consultas",
+                        description: "Creates the consultation in the professional’s own name. Requires a relationship with the patient.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "POST",
+                        path: "/api/v1/consultas/{id}/notas",
+                        description: "Adds a clinical note. Requires a relationship with the patient.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "POST",
+                        path: "/api/v1/consultas/{id}/diagnosticos",
+                        description: "Records a diagnosis. The patient must be assigned to the professional.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "PATCH",
+                        path: "/api/v1/diagnosticos/{id}",
+                        description: "Edits a diagnosis. Only possible for 48 hours.",
+                        access: "Personal clínico"
+                    }
+                ]
+            },
+            {
+                group: "Prescriptions",
+                description: "Issuing, editing and reading prescriptions. Issuing and editing require the clinica:manage permission and an active affiliation with a verified license.",
+                endpoints: [
+                    {
+                        method: "POST",
+                        path: "/api/v1/prescriptions",
+                        description: "Issues the prescription.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "PATCH",
+                        path: "/api/v1/prescriptions/{id}",
+                        description: "Edits the prescription. Only the person who issued it, within 48 hours.",
+                        access: "Personal clínico"
+                    },
+                    {
+                        method: "GET",
+                        path: "/api/v1/prescriptions/{id}/pdf",
+                        description: "Exports the prescription as a PDF and leaves an audit record. It has the same authorization as reading the prescription.",
+                        access: "Autenticado"
+                    },
+                    {
+                        method: "GET",
+                        path: "/api/v1/prescriptions/patient/{paciente_id}",
+                        description: "A patient’s prescriptions. They are visible to the patient, a caregiver with an active relationship or clinical staff.",
+                        access: "Autenticado"
+                    }
+                ]
+            }
+        ],
+
+        challenges: [
+            {
+                title: "No relationship, no writing",
+                problem: "A professional with the right role could write to any patient’s record.",
+                solution: "A professional can only create consultations, notes, diagnoses or prescriptions, or edit a record, if they have a real appointment or consultation with that patient. The server checks it in a single place (ensure_patient_is_assigned_to_professional) and responds 403. There is one test for each kind of write: diagnosis, prescription, consultation, note, medical history and record.",
+                technologies: [
+                    "FastAPI",
+                    "SQLAlchemy",
+                    "pytest"
+                ]
+            },
+            {
+                title: "48-hour window",
+                problem: "A diagnosis or a prescription should not change long after it was created.",
+                solution: "It can only be edited or deleted within 48 hours of creation; after that it responds 409. A real problem: some dates were stored with a time zone and others without. The check normalizes everything to UTC before comparing. It is covered by tests.",
+                technologies: [
+                    "FastAPI",
+                    "SQLAlchemy",
+                    "pytest"
+                ]
+            },
+            {
+                title: "The prescription belongs to whoever issues it",
+                problem: "A prescription tied to someone else or to another consultation would break traceability.",
+                solution: "Only the professional who issued it can edit it, and nobody can issue one in another person’s name (403). A prescription linked to a consultation must be for the same patient (409) and from the same professional (403). On edit the relationship is checked again: if the only consultation that linked them is deleted, the professional loses permission.",
+                technologies: [
+                    "FastAPI",
+                    "SQLAlchemy",
+                    "pytest"
+                ]
+            },
+            {
+                title: "One active record per patient",
+                problem: "Two simultaneous requests could create two active records for the same patient.",
+                solution: "Besides the prior check, a partial unique index in PostgreSQL guarantees it even if two requests arrive at the same time. The integrity error is translated to 409 and the transaction is rolled back.",
+                technologies: [
+                    "PostgreSQL",
+                    "SQLAlchemy",
+                    "FastAPI"
+                ]
+            }
+        ],
     },
 
     {
@@ -1288,7 +1579,7 @@ export const projectDetails: ProjectDetail[] = [
             {
                 question: "What happens when the link with Earth goes down?",
                 answer:
-                    "The app keeps assessing health on board, stores each packet in a local queue and sends them when the connection comes back.",
+                    "The app keeps assessing health on board, stores each packet in a local queue and sends them when the connection comes back, so the crew is not left without assessment while there is no link.",
             },
             {
                 question: "How do the app and the web share logic?",
@@ -1298,12 +1589,7 @@ export const projectDetails: ProjectDetail[] = [
             {
                 question: "What happens with long delays, like on Mars?",
                 answer:
-                    "The app calculates when Earth can respond and, if the delay is long, guides the crew to act on their own. The web shows this in the header and in each emergency.",
-            },
-            {
-                question: "How do you avoid counting a reading twice?",
-                answer:
-                    "Each packet repeats the last 24 hours, so the web counts each reading only once.",
+                    "The app calculates when Earth can respond and, if the delay is long, guides the crew to act on their own, because a response can take minutes to arrive. The web shows this in the header and in each emergency.",
             },
         ],
 
@@ -1325,8 +1611,155 @@ export const projectDetails: ProjectDetail[] = [
         lessons: [
             "A countermeasure only works if it shows up at the right moment, so each one is built into the daily routine with reminders.",
             "Designing for communication delay forces you to decide what gets resolved on board and what can wait for Earth.",
-            "Data repeated across packets distorts the indicators unless each reading is counted only once.",
             "Preparing a demo mission for each feature made it easier to test and explain.",
+        ],
+
+        databaseModel: {
+            title: "Core entities in HAVEN",
+            description: "MongoDB collections. Readings are embedded in each packet and are not a collection of their own.",
+            entities: [
+                {
+                    name: "packets",
+                    description: "Packets sent by the astronaut app, routine or emergency. Unique index on id.",
+                    fields: [
+                        "id",
+                        "type (routine / emergency)",
+                        "mission",
+                        "crewMember",
+                        "readings",
+                        "receivedAt"
+                    ]
+                },
+                {
+                    name: "missions",
+                    description: "Missions. The code is unique.",
+                    fields: [
+                        "code",
+                        "environment",
+                        "day",
+                        "currentDelayMin",
+                        "crew"
+                    ]
+                },
+                {
+                    name: "readings",
+                    description: "Readings embedded in each packet.",
+                    fields: [
+                        "id",
+                        "indicator",
+                        "value",
+                        "unit",
+                        "takenAt",
+                        "source"
+                    ]
+                },
+                {
+                    name: "plans",
+                    description: "A crew member’s medication plan. One per crew member and mission; saved with an upsert.",
+                    fields: [
+                        "mission + crewMember",
+                        "medications"
+                    ],
+                    mine: true
+                },
+                {
+                    name: "sampleResults",
+                    description: "Sample results.",
+                    fields: [
+                        "id",
+                        "mission",
+                        "crewMember"
+                    ]
+                },
+                {
+                    name: "rules",
+                    description: "Rule versions sent to the mission.",
+                    fields: [
+                        "id",
+                        "mission",
+                        "sentAt",
+                        "appliedAt",
+                        "appliedBy"
+                    ]
+                }
+            ],
+            relationships: [
+                {
+                    from: "missions",
+                    to: "packets",
+                    label: "Each packet belongs to a mission through its code."
+                },
+                {
+                    from: "packets",
+                    to: "readings",
+                    label: "Each routine packet repeats the readings of the last 24 hours."
+                },
+                {
+                    from: "missions",
+                    to: "plans",
+                    label: "One plan per crew member in each mission."
+                },
+                {
+                    from: "missions",
+                    to: "rules",
+                    label: "The mission keeps each rule version it receives."
+                }
+            ]
+        },
+
+        apiEndpoints: [
+            {
+                group: "Telemetry and countermeasures",
+                description: "Receives the crew’s packets and returns their plan. It is a hackathon demo: the API has no authentication.",
+                endpoints: [
+                    {
+                        method: "POST",
+                        path: "/api/packets",
+                        description: "Receives the packets from the astronaut app. A repeated packet gets 200 with duplicate: true and its original reception time; a new one gets 201.",
+                        access: "Público"
+                    },
+                    {
+                        method: "GET",
+                        path: "/api/plan",
+                        description: "Returns a crew member’s medication and exercise plan.",
+                        access: "Público",
+                        mine: true
+                    }
+                ]
+            }
+        ],
+
+        challenges: [
+            {
+                title: "Each reading counts once",
+                problem: "Routine packets repeat the last 24 hours, so a reading arrives several times.",
+                solution: "The store discards repeated packets with a unique index on packets.id and, if two arrive at the same time, it recovers the original after the duplicate key error. That part is by Steven Mendez. In my countermeasure aggregation (EVA, medication, samples, motion, workload and exercise) each reading is counted once by its id before evaluating.",
+                technologies: [
+                    "MongoDB",
+                    "TypeScript"
+                ]
+            },
+            {
+                title: "A dose is not recorded twice",
+                mine: true,
+                problem: "Recording a dose twice, or one far from its schedule, would distort adherence.",
+                solution: "The medication engine (packages/core) does not allow recording a dose that is already recorded or one too far from its schedule, and it calculates adherence from the recorded doses. It is covered by unit tests.",
+                technologies: [
+                    "TypeScript",
+                    "Vitest"
+                ]
+            },
+            {
+                title: "The server cleans the medication plan",
+                mine: true,
+                problem: "A plan with unknown or repeated medications or invalid times would reach the crew as is.",
+                solution: "Before saving it, the server discards unknown or repeated medications and invalid times, and limits the note to 200 characters. The plan is saved with an upsert, one per crew member and mission. It is covered by tests.",
+                technologies: [
+                    "Next.js",
+                    "MongoDB",
+                    "Vitest"
+                ]
+            }
         ],
     },
 ];

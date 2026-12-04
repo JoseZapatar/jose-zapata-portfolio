@@ -42,7 +42,8 @@ export default function ContactBlock({ lang, t, number, heading }: ContactBlockP
             <th scope="row">{t.contact.email}</th>
             <td>
               <a href={`mailto:${siteConfig.email}`} className="mono-link">
-                {siteConfig.email}
+                {siteConfig.email.split("@")[0]}@<wbr />
+                {siteConfig.email.split("@")[1]}
               </a>
             </td>
             <td className="spec__action">
@@ -64,8 +65,8 @@ export default function ContactBlock({ lang, t, number, heading }: ContactBlockP
             <th scope="row">{t.contact.cv}</th>
             <td>{t.contact.cvMeta}</td>
             <td className="spec__action">
-              <a href={siteConfig.resume[lang]} download className="action action--small">
-                {t.contact.download}
+              <a href={siteConfig.resume[lang]} target="_blank" rel="noopener" className="action action--small">
+                {t.nav.cv}
               </a>
             </td>
           </tr>

@@ -4,55 +4,38 @@ const bySlug = Object.fromEntries(es.map((p) => [p.slug, p]));
 
 export const projects: Project[] = [
   {
-    ...bySlug.viajespro,
-    category: "Travel booking platform",
-    subtitle: "Bookings, agent certification and travel management",
+    ...bySlug.haven,
+    frontendLabel: "Mobile app",
+    backendLabel: "Web API",
+    imageCaption: "Home screen with health status and the day’s routine, and the emergency screen with the SOS button.",
+    category: "Space health · NASA Space Apps 2026",
+    subtitle: "Health monitoring for astronauts on long-duration missions",
     description:
-      "Travel management and booking platform for browsing packages, certifying agents, managing availability and handling bookings through a web frontend and a REST API.",
-    headline: "A booking system for certified agencies.",
+      "Platform with an iPhone and Apple Watch app used by the crew and a web view the ground team uses to follow their health, even when the link with Earth is interrupted.",
+    headline: "Health countermeasures for a crew that can’t always wait for Earth.",
     narrative: {
-      problem: "An agency without certification should not be able to publish trips.",
-      decision: "The validation had to be enforced by the API, not left to the client.",
-      result: "The rule stays in force even if the frontend changes or a mobile app is added.",
+      problem:
+        "On a mission to Mars, each message can take several minutes to reach Earth.",
+      decision:
+        "Calculate on board when Earth can respond and, with long delays, guide the crew to act on their own.",
+      result:
+        "The app and the web view show the communication mode and when each response will arrive.",
     },
     role:
-      "In a team of 4, I implemented agent certification, travel itineraries, and refunds and rescheduling with notifications in the ASP.NET Core API. A teammate built the API’s foundation, authentication and models, and two others built the frontend.",
+      "On team CODA, during NASA Space Apps 2026, I built the health countermeasures end to end, across the rules engine, the astronaut app and the web view: preparation for reentry and spacewalks, medication and samples, exercise, motion sickness, workload and communication delay. I made 145 of the 201 commits in the repository.",
     highlights: [
-      "Agent certification and validation",
-      "Management of packages, destinations and availability",
-      "Bookings, passengers and status tracking",
+      "On-board health assessment, even without a link to Earth",
+      "Countermeasures built into the daily routine",
+      "Crew monitoring from the web",
     ],
     problem:
-      "Managing tour packages, available dates, bookings and customers can become a fragmented process when it relies on manual records or separate tools. That makes it hard to check availability, track booking status and keep information up to date.",
+      "On a long mission, the crew needs to track their health indicators, follow countermeasures such as exercise or medication and respond to emergencies, even when the link with Earth is down or delayed by minutes.",
     solution:
-      "ViajesPro brings package publishing, availability lookups and the booking process together in one web application. The frontend consumes a REST API that applies the business rules, validates operations and persists the data in SQL Server.",
-  },
-  {
-    ...bySlug["pet-adopt"],
-    category: "Pet adoption platform",
-    subtitle: "End-to-end management of pets, adopters and requests",
-    description:
-      "Web application for managing available pets, adopter profiles and adoption requests, secured with JWT and role-based access control.",
-    headline: "A platform for organizing adoption processes.",
-    narrative: {
-      problem: "Adopters, pets and requests had to coexist without losing control over permissions.",
-      decision: "Separate responsibilities through roles, JWT and dedicated endpoints.",
-      result: "The adoption flow became clearer for both users and administrators.",
-    },
-    role:
-      "In a team of 2, I set up the ASP.NET Core backend and the React frontend, including their connection to the API. My teammate built most of the models, endpoints and features.",
-    highlights: [
-      "Management of pets and adopter profiles",
-      "Approval and rejection of requests",
-      "Security through JWT, roles and API Key",
-    ],
-    problem:
-      "Adoption processes require organizing pets, adopter profiles and requests, as well as controlling who can approve or reject each operation.",
-    solution:
-      "Pet Adopt brings these processes together in a web platform with JWT authentication, role management and a REST API connected to a relational database.",
+      "HAVEN assesses health on board with a shared rules engine and versioned thresholds, stores data in a local queue while there is no connection and sends it when the link comes back. From the web, the ground team follows the crew, adjusts medication and exercise plans and sees when their responses will arrive.",
   },
   {
     ...bySlug.lumora,
+    imageCaption: "Two app screens: patient detail with access to the medical record, clinical summary and alerts.",
     category: "Healthcare platform · Hackathon",
     subtitle: "Schedule, medical records and prescriptions for healthcare professionals",
     description:
@@ -79,30 +62,53 @@ export const projects: Project[] = [
       "Lumora Health Staff brings those flows together in an Expo app connected to an API built with FastAPI and PostgreSQL. The backend validates the relationship between professional and patient, limits editing of diagnoses and prescriptions to 48 hours and allows emergency registration with only a first and last name.",
   },
   {
-    ...bySlug.haven,
-    category: "Space health · NASA Space Apps 2026",
-    subtitle: "Health monitoring for astronauts on long-duration missions",
+    ...bySlug.viajespro,
+    imageCaption: "Destination browsing: filters by destination, price and trip type beside a list of packages.",
+    category: "Travel booking platform",
+    subtitle: "Bookings, agent certification and travel management",
     description:
-      "Platform with an iPhone and Apple Watch app used by the crew and a web view the ground team uses to follow their health, even when the link with Earth is interrupted.",
-    headline: "Health countermeasures for a crew that can’t always wait for Earth.",
+      "Travel management and booking platform for browsing packages, certifying agents, managing availability and handling bookings through a web frontend and a REST API.",
+    headline: "A booking system for certified agencies.",
     narrative: {
-      problem:
-        "On a mission to Mars, each message can take several minutes to reach Earth.",
-      decision:
-        "Calculate on board when Earth can respond and, with long delays, guide the crew to act on their own.",
-      result:
-        "The app and the web view show the communication mode and when each response will arrive.",
+      problem: "An agency without certification should not be able to publish trips.",
+      decision: "The validation had to be enforced by the API, not left to the client.",
+      result: "The rule stays in force even if the frontend changes or a mobile app is added.",
     },
     role:
-      "On team CODA, during NASA Space Apps 2026, I built the health countermeasures end to end, across the rules engine, the astronaut app and the web view: preparation for reentry and spacewalks, medication and samples, exercise, motion sickness, workload and communication delay.",
+      "In a team of 4, I implemented agent certification, travel itineraries, and refunds and rescheduling with notifications in the ASP.NET Core API. A teammate built the API’s foundation, authentication and models, and two others built the frontend.",
     highlights: [
-      "On-board health assessment, even without a link to Earth",
-      "Countermeasures built into the daily routine",
-      "Crew monitoring from the web",
+      "Agent certification and validation",
+      "Management of packages, destinations and availability",
+      "Bookings, passengers and status tracking",
     ],
     problem:
-      "On a long mission, the crew needs to track their health indicators, follow countermeasures such as exercise or medication and respond to emergencies, even when the link with Earth is down or delayed by minutes.",
+      "Managing tour packages, available dates, bookings and customers can become a fragmented process when it relies on manual records or separate tools. That makes it hard to check availability, track booking status and keep information up to date.",
     solution:
-      "HAVEN assesses health on board with a shared rules engine and versioned thresholds, stores data in a local queue while there is no connection and sends it when the link comes back. From the web, the ground team follows the crew, adjusts medication and exercise plans and sees when their responses will arrive.",
+      "ViajesPro brings package publishing, availability lookups and the booking process together in one web application. The frontend consumes a REST API that applies the business rules, validates operations and persists the data in SQL Server.",
+  },
+  {
+    ...bySlug["pet-adopt"],
+    imageCaption: "Pet catalog: filters by species, size and sex above a list with photos.",
+    category: "Pet adoption platform",
+    subtitle: "End-to-end management of pets, adopters and requests",
+    description:
+      "Web application for managing available pets, adopter profiles and adoption requests, secured with JWT and role-based access control.",
+    headline: "A platform for organizing adoption processes.",
+    narrative: {
+      problem: "Adopters, pets and requests had to coexist without losing control over permissions.",
+      decision: "Separate responsibilities through roles, JWT and dedicated endpoints.",
+      result: "The adoption flow became clearer for both users and administrators.",
+    },
+    role:
+      "In a team of 2, I set up the ASP.NET Core backend and the React frontend, including their connection to the API. In the API I wrote the API Key protection, the central error handling and the approval of adoptions in a single transaction. My teammate built most of the models, endpoints and features.",
+    highlights: [
+      "Management of pets and adopter profiles",
+      "Approval and rejection of requests",
+      "Security through JWT, roles and API Key",
+    ],
+    problem:
+      "Adoption processes require organizing pets, adopter profiles and requests, as well as controlling who can approve or reject each operation.",
+    solution:
+      "Pet Adopt brings these processes together in a web platform with JWT authentication, role management and a REST API connected to a relational database.",
   },
 ];

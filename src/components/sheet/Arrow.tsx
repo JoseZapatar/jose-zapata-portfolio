@@ -1,5 +1,5 @@
 type ArrowProps = {
-  direction: "left" | "out";
+  direction: "left" | "right" | "out";
 };
 
 // One stroke weight for every arrow on the sheet.
@@ -17,8 +17,9 @@ export default function Arrow({ direction }: ArrowProps) {
       aria-hidden="true"
       focusable="false"
     >
-      {direction === "left" ? (
-        <path d="M13 7H2M6.5 2.5 2 7l4.5 4.5" />
+      {direction === "left" || direction === "right" ? (
+        // right is the left arrow mirrored, the same authored glyph
+        <path d="M13 7H2M6.5 2.5 2 7l4.5 4.5" transform={direction === "right" ? "translate(14 0) scale(-1 1)" : undefined} />
       ) : (
         <path d="M4 10 11 3M5 3h6v6" />
       )}

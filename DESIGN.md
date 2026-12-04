@@ -18,8 +18,8 @@ colors:
   signal-press: "#e64a12"
   on-signal: "#111111"
 colors-dark:
-  paper: "#121211"
-  paper-fill: "#1d1d1b"
+  paper: "#1a1a18"
+  paper-fill: "#242421"
   ink: "#ecebe4"
   ink-2: "#c4c3bb"
   ink-3: "#a3a29a"
@@ -83,6 +83,22 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "tnum"
+  table-lead:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: "tnum"
+  table-small:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  chip:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 400
+    fontVariation: "'wdth' 87.5"
   label:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
@@ -104,7 +120,7 @@ rounded:
 spacing:
   gutter: "clamp(1rem, 4vw, 3rem)"
   sheet-max: "80rem"
-  measure: "38rem"
+  measure: "34rem"
   header-h: "7.25rem"
   header-h-narrow: "8.75rem"
   block-top: "clamp(2.5rem, 6vw, 4.5rem)"
@@ -221,12 +237,12 @@ A paper-and-ink palette with warm grey neutrals and a single signal orange reser
 - **Header Bar** (`bar`, `bar-text`, `bar-rule`, `bar-muted`): the header bar fill, its text and focus ring, the divider before the language switch, and the `/` separator. Separate from `ink`/`paper` because the bar stays the darkest element on the sheet in both themes instead of flipping with the page.
 
 ### Dark theme
-The sheet has a dark printing: same structure, same single orange, paper and ink swapped for a warm near-black page and a warm off-white ink (no pure black text, no pure white). Dark mode follows the OS (`prefers-color-scheme`) by default; the header theme toggle sets an explicit choice that is persisted in `localStorage` and applied by an inline script before first paint, so there is no flash. The tokens are redefined once under `:root[data-theme="dark"]` and mirrored in `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])`.
+The sheet has a dark printing: same structure, same single orange, paper and ink swapped for a warm charcoal page and a warm off-white ink (no pure black text, no pure white). Dark mode follows the OS (`prefers-color-scheme`) by default; the header theme toggle sets an explicit choice that is persisted in `localStorage` and applied by an inline script before first paint, so there is no flash. The tokens are redefined once under `:root[data-theme="dark"]` and mirrored in `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])`.
 
 | Token | Light | Dark |
 |---|---|---|
-| `paper` | #f6f6f2 | #121211 |
-| `paper-fill` | #e8e8e2 | #1d1d1b |
+| `paper` | #f6f6f2 | #1a1a18 |
+| `paper-fill` | #e8e8e2 | #242421 |
 | `ink` | #111111 | #ecebe4 |
 | `ink-2` | #3b3b38 | #c4c3bb |
 | `ink-3` | #5a5a55 | #a3a29a |
@@ -262,8 +278,11 @@ Ink inversion still means "swap against the page": in dark, an inverted row, the
 - **Headline** (800, 118% width, `clamp(1.5rem, 3vw, 2rem)`, -0.02em): numbered block titles, always sitting on a 2px ink rule with the section number in mono before it.
 - **Title** (700, 112% width, 1.125rem): feature cell titles, entry titles, the project name link in a parts row, the header name.
 - **Body Lead** (400, 1.125rem, 1.55): title-block summary.
-- **Body** (400, 1rem, 1.55): prose and captions, held to a 38rem measure.
+- **Body** (400, 1rem, 1.55): prose and captions, held to a 34rem measure.
 - **Table** (400, 0.9375rem): ruled and spec table cells; row headers at 600.
+- **Table Lead** (400, 1.0625rem): the summary table on a case page (`.trio`: problem, decision, result), one step above Table.
+- **Table Small** (400, 0.875rem): secondary text that sits beside a table: the Stack cell in the parts table, figure captions, entity descriptions, the footer, the stack note.
+- **Chip** (Martian Mono, 0.6875rem, 87.5% width): the part-reference and "Mío"/"Mine" chips (see Chips).
 - **Label** (600, 87.5% width, 0.8125rem): column headers on the grey header fill and the Contents label on case pages (in Graphite); stacked-record labels drop to 0.75rem in Pencil Grey.
 - **Mono** (400, 87.5% width, 0.82em of context): part numbers, section numbers (at 0.6em, weight 500, inside headlines), email and profile links, API paths, entity names. **Mono Ref** (0.75rem) for the reference strip.
 
@@ -274,11 +293,11 @@ Ink inversion still means "swap against the page": in dark, an inverted row, the
 
 ## Layout
 
-A single centered sheet, `min(100% - 2 × gutter, 80rem)`, with a fluid gutter (`clamp(1rem, 4vw, 3rem)`). The page reads top to bottom as a datasheet: sticky header (ink bar plus reference strip, 7.25rem tall, 8.75rem when the nav wraps below 720px; anchors scroll with that offset plus 1rem), title block, feature cells, then numbered blocks (1 Parts, 2 Stack, 3 Contact on the home), footer. A case page runs: back link, title block, a Contents list, the lead figure, its numbered sections, then two closing numbered blocks that continue the count, All parts (n + 1) and Contact (n + 2). The 404 sits inside the same header bar and reference strip (reference "sheet · Error 404"), so no page leaves the sheet.
+A single centered sheet, `min(100% - 2 × gutter, 80rem)`, with a fluid gutter (`clamp(1rem, 4vw, 3rem)`). The page reads top to bottom as a datasheet: sticky header (ink bar plus reference strip, 7.25rem tall, 8.75rem, about 139px measured, when the nav wraps below 720px; anchors scroll with that offset plus 1rem), title block, feature cells, then numbered blocks (1 Parts, 2 Stack, 3 Contact on the home), footer. A case page runs: back link, title block, a Contents list of its own sections, the lead figure (capped at 28rem tall, contained in its frame), its numbered sections (the first, Resumen, opens with the "Mi parte" row stating what José built), then two closing numbered blocks that continue the count, All parts (n + 1) and Contact (n + 2). The 404 sits inside the same header bar and reference strip (reference "sheet · Error 404"), so no page leaves the sheet.
 
 - **Title block:** two columns at `1.35fr / 1fr`, 2.5rem gap, bottom-aligned, closed by a 6px ink rule. Name, role and summary left; spec table right.
 - **Feature cells:** three equal columns separated by 1px hairline verticals, closed by a 2px ink rule.
-- **Blocks:** top padding `clamp(2.5rem, 6vw, 4.5rem)`; a headline on a 2px rule, a 38rem caption, then a table, entries or figures.
+- **Blocks:** top padding `clamp(2.5rem, 6vw, 4.5rem)`; a headline on a 2px rule, a 34rem caption, then a table, entries or figures.
 - **Entries:** a 4.5rem number column and a content column; inside, a 7rem term column of key/value pairs.
 - **Figures:** two equal columns with a 2rem gap; entity tables auto-fill at `minmax(15rem, 1fr)`.
 - **Footer:** opens with a 6px ink rule, top margin `clamp(3rem, 8vw, 6rem)`.
@@ -301,7 +320,7 @@ The system is flat. There are no shadows at any state. Depth is printed, not lit
 
 Every corner is square (0px): actions, chips, image frames, tables, focus outlines. Form is made of lines. Three stroke weights are the whole vocabulary: a 1px hairline (Hairline Grey) between rows and cells, a 2px ink rule that opens tables and underlines section titles and the reference strip, and a 6px ink rule that closes the title block and opens the footer. Images are cropped to 8:5 thumbnails (anchored top) or shown whole, always in a 1px ink frame.
 
-Direction is drawn with the same line: one authored arrow (14px box, 1.5 stroke in `currentColor`, square caps), in two directions only, left for going back and out (up-right) for leaving the site. It sits just under the baseline (-0.1em) and inherits the text color, so it inverts with whatever it sits in.
+Direction is drawn with the same line: one authored arrow (14px box, 1.5 stroke in `currentColor`, square caps), in three directions only: left for going back, right (the left arrow mirrored) for opening an internal page such as a parts row, and out (up-right) for leaving the site. It sits just under the baseline (-0.1em) and inherits the text color, so it inverts with whatever it sits in.
 
 ## Components
 
@@ -319,8 +338,9 @@ Signal actions are flat orange slabs with ink text: blunt, unmistakable, used sp
 - **Back link:** at the top of a case page, 0.9375rem, the left arrow then the label, no underline until hover.
 
 ### Chips (part references)
-- **Style:** a mono part number (JZ-0n) at 0.6875rem, 1px ink border, 0.05rem × 0.3rem padding, no fill; sits after each technology in the stack table.
-- **State:** hover inverts to ink fill with paper text.
+- **Style:** a mono part number (JZ-0n) at 0.6875rem, 1px ink border, 0.05rem × 0.3rem padding, no fill; sits after each technology in the stack table as plain text, not a link, so it does not invert.
+- **Authorship chip:** the same mono chip filled with ink and paper text (ink inversion), reading "Mío"/"Mine", on case-page items José implemented; distinct from the bordered part number.
+- **State:** none; chips are not interactive.
 
 ### Cards / Containers
 There are no cards. Content lives in table rows, feature cells divided by hairlines, and entries divided by hairlines. The only framed object is an image (1px ink border, grey fill behind).
@@ -328,10 +348,10 @@ There are no cards. Content lives in table rows, feature cells divided by hairli
 ### Navigation
 - **Header bar:** `bar` background, `bar-text` text, minimum height 3.5rem. Name at 700 / 112% width left; nav links (0.9375rem) right, underlined on hover; ES/EN switch after a vertical divider, then the theme toggle; the orange CV action last.
 - **Theme toggle:** a plain button (no fill, `bar-text`) right after the language switch, hovering to the `bar-rule` fill, 2.75rem minimum hit area on touch. One authored 14px icon (1.5 stroke, square caps): a moon to go dark, a sun to go light. Its accessible name states the action ("Switch to dark mode") and the icon is neutral until mounted, to avoid a hydration mismatch.
-- **Mobile:** below 720px the nav wraps to a full-width second row; the CV action stays on the first row; the language switch and theme toggle sit together at the right of the second row.
+- **Mobile:** below 720px the nav wraps to a full-width second row; the CV action stays on the first row; the language switch (short codes "ES / EN" instead of language names) and theme toggle sit together at the right of the second row.
 
 ### Contents (case pages)
-A table of contents printed as a ruled list, not a sidebar or a card: under the title block, a Label-type title in Graphite, then an ordered list auto-filling columns at `minmax(13rem, 1fr)` (0.15rem × 1.5rem gaps), each item the mono section number and the section title, a plain link underlined on hover. Each item is ruled by its own hairline.
+A table of contents printed as a ruled list, not a sidebar or a card: under the title block, a Label-type title in Graphite, then an ordered list auto-filling columns at `minmax(13rem, 1fr)` (0.15rem × 1.5rem gaps), each item the mono section number and the section title (only the case's own sections; the closing All parts and Contact blocks are not listed), a plain link underlined on hover. Each item is ruled by its own hairline.
 
 ### Reference Strip (signature)
 The running header of a printed datasheet. Under the ink bar, on the grey fill with a 2px ink rule below and 2.25rem height: the sheet reference in Mono Ref on the left, the current section (mono number plus title) on the right. The section label updates on scroll from `data-section` markers and wipes in from the right with `clip-path` over 220ms `cubic-bezier(0.16, 1, 0.3, 1)`, only when motion is allowed.
@@ -351,7 +371,7 @@ Numbered decision and challenge records: mono number column, Title, then a defin
 ## Do's and Don'ts
 
 ### Do:
-- **Do** build every new section as a numbered block: a Headline on a 2px ink rule with the mono section number, a 38rem caption, then a ruled table, entries or figures.
+- **Do** build every new section as a numbered block: a Headline on a 2px ink rule with the mono section number, a 34rem caption, then a ruled table, entries or figures.
 - **Do** put lists of comparable things (parts, endpoints, entities, contact channels, stack) in ruled tables, with `data-label` on every cell so they stack on narrow screens.
 - **Do** use the three rule weights (1px hairline, 2px ink, 6px ink) as the only structural devices.
 - **Do** set part numbers, section numbers, addresses, paths and identifiers in Martian Mono at 87.5% width.
