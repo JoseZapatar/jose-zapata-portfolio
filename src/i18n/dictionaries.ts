@@ -11,7 +11,7 @@ const es = {
   nav: {
     skip: "Saltar al contenido",
     home: "José Zapata, ir al inicio",
-    parts: "Proyectos",
+    parts: "Misiones",
     stack: "Stack",
     contact: "Contacto",
     cv: "CV (PDF · ES)",
@@ -21,7 +21,7 @@ const es = {
     themeToLight: "Activar modo claro",
   },
   ref: {
-    sheet: "Hoja de datos",
+    sheet: "Programa de misión",
     section: "Sección",
   },
   title: {
@@ -57,9 +57,9 @@ const es = {
     heading: "Proyectos",
     caption: "Cuatro proyectos y la regla que protege cada uno en el servidor.",
     columns: {
-      part: "Parte",
+      part: "Misión",
       project: "Proyecto",
-      rule: "Regla protegida",
+      rule: "Regla de vuelo",
       stack: "Stack",
       status: "Estado",
     },
@@ -98,9 +98,9 @@ const es = {
   case: {
     back: "Proyectos",
     contents: "Contenido",
-    sheet: "Hoja de datos",
-    part: "Parte",
-    facts: "Ficha",
+    sheet: "Programa de misión",
+    part: "Misión",
+    facts: "Manifiesto",
     role: "Mi parte",
     status: "Estado",
     stack: "Stack",
@@ -162,7 +162,7 @@ const en: Dictionary = {
   nav: {
     skip: "Skip to content",
     home: "José Zapata, go to the home page",
-    parts: "Projects",
+    parts: "Missions",
     stack: "Stack",
     contact: "Contact",
     cv: "CV (PDF · EN)",
@@ -172,7 +172,7 @@ const en: Dictionary = {
     themeToLight: "Switch to light mode",
   },
   ref: {
-    sheet: "Datasheet",
+    sheet: "Mission programme",
     section: "Section",
   },
   title: {
@@ -207,9 +207,9 @@ const en: Dictionary = {
     heading: "Projects",
     caption: "Four projects and the rule each one enforces on the server.",
     columns: {
-      part: "Part",
+      part: "Mission",
       project: "Project",
-      rule: "Enforced rule",
+      rule: "Flight rule",
       stack: "Stack",
       status: "Status",
     },
@@ -248,9 +248,9 @@ const en: Dictionary = {
   case: {
     back: "Projects",
     contents: "Contents",
-    sheet: "Datasheet",
-    part: "Part",
-    facts: "Facts",
+    sheet: "Mission programme",
+    part: "Mission",
+    facts: "Manifest",
     role: "My part",
     status: "Status",
     stack: "Stack",

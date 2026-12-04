@@ -42,7 +42,7 @@ export default function ThemeToggle({ toDark, toLight }: ThemeToggleProps) {
     // following the system restores each to its own value so the browser chrome tracks the OS.
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
       const metaDark = meta.getAttribute("media")?.includes("dark");
-      const color = followsSystem ? (metaDark ? "#1a1a18" : "#f6f6f2") : next === "dark" ? "#1a1a18" : "#f6f6f2";
+      const color = followsSystem ? (metaDark ? "#0B1222" : "#F1F1EE") : next === "dark" ? "#0B1222" : "#F1F1EE";
       meta.setAttribute("content", color);
     });
   }

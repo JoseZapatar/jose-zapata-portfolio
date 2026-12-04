@@ -17,13 +17,26 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#111111",
-          color: "#f6f6f2",
-          fontSize: 15,
-          fontWeight: 700,
+          background: "#FF4F00",
+          borderRadius: "50%",
         }}
       >
-        JZ
+        <div
+          style={{
+            width: "82%",
+            height: "82%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: "50%",
+            border: "2px dashed #14213D",
+            color: "#14213D",
+            fontSize: 13,
+            fontWeight: 800,
+          }}
+        >
+          JZ
+        </div>
       </div>
     ),
     size,

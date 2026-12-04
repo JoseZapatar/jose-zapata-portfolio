@@ -9,49 +9,79 @@ type SheetCardProps = {
   rows: [string, string][];
 };
 
-// Social card drawn as the top of a datasheet: ink header, title block and a short spec table.
+const NAVY = "#14213D";
+const ORANGE = "#FF4F00";
+const PAPER = "#F1F1EE";
+
+// Social card for the mission programme: orange field on the left with the name and title in navy,
+// paper on the right with the designator inside a stitched patch ring.
 export function sheetCard({ reference, title, subtitle, rows }: SheetCardProps) {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          background: "#f6f6f2",
-          color: "#111111",
-          fontFamily: "sans-serif",
-        }}
-      >
+      <div style={{ width: "100%", height: "100%", display: "flex", fontFamily: "sans-serif", background: PAPER, color: NAVY }}>
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            background: "#111111",
-            color: "#f6f6f2",
-            padding: "22px 56px",
-            fontSize: 26,
+            flexDirection: "column",
+            width: 780,
+            height: "100%",
+            background: ORANGE,
+            padding: "56px 56px 48px",
           }}
         >
-          <span>José Zapata</span>
-          <span>{reference}</span>
+          <div style={{ fontSize: 28, fontWeight: 700 }}>José Zapata</div>
+          <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center" }}>
+            <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>{title}</div>
+            <div style={{ fontSize: 34, marginTop: 20, lineHeight: 1.25 }}>{subtitle}</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", borderTop: `3px solid ${NAVY}` }}>
+            {rows.map(([label, value]) => (
+              <div key={label} style={{ display: "flex", borderBottom: `1px solid ${NAVY}`, padding: "10px 0", fontSize: 24 }}>
+                <span style={{ width: 220, fontWeight: 700 }}>{label}</span>
+                <span style={{ flex: 1 }}>{value}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", padding: "56px 56px 0", flexGrow: 1 }}>
-          <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>{title}</div>
-          <div style={{ fontSize: 36, marginTop: 18, color: "#3b3b38" }}>{subtitle}</div>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", margin: "0 56px 56px", borderTop: "6px solid #111111" }}>
-          {rows.map(([label, value]) => (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            flexGrow: 1,
+            gap: 32,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 260,
+              height: 260,
+              borderRadius: 130,
+              background: NAVY,
+            }}
+          >
             <div
-              key={label}
-              style={{ display: "flex", borderBottom: "1px solid #111111", padding: "14px 0", fontSize: 26 }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 230,
+                height: 230,
+                borderRadius: 115,
+                border: `4px dashed ${ORANGE}`,
+                color: PAPER,
+                fontSize: 84,
+                fontWeight: 800,
+              }}
             >
-              <span style={{ width: 260, color: "#5a5a55" }}>{label}</span>
-              <span>{value}</span>
+              JZ
             </div>
-          ))}
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 700, textAlign: "center", padding: "0 24px" }}>{reference}</div>
         </div>
       </div>
     ),

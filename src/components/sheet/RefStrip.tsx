@@ -9,7 +9,8 @@ type RefStripProps = {
 
 type Current = { number: string; title: string } | null;
 
-// Keeps the sheet reference and the section in view, like the running header of a printed datasheet.
+// Countdown tape: tick marks, a fill that follows scroll progress (CSS scroll timeline, static elsewhere)
+// and the section currently in view.
 export default function RefStrip({ reference, sectionLabel }: RefStripProps) {
   const [current, setCurrent] = useState<Current>(null);
 
@@ -19,7 +20,7 @@ export default function RefStrip({ reference, sectionLabel }: RefStripProps) {
     if (!sections.length) return;
 
     const update = () => {
-      // Just below the sticky header, so the strip changes as a title reaches the top area.
+      // Just below the sticky header, so the tape changes as a title reaches the top area.
       const line = (header?.getBoundingClientRect().bottom ?? 0) + window.innerHeight * 0.15;
       let active: HTMLElement | null = null;
       for (const section of sections) {
@@ -46,14 +47,17 @@ export default function RefStrip({ reference, sectionLabel }: RefStripProps) {
   }, []);
 
   return (
-    <div className="ref-strip">
-      <div className="sheet ref-strip__inner">
-        <span className="ref-strip__ref">{reference}</span>
-        <span className="ref-strip__section" aria-live="off" key={current?.number ?? "top"}>
+    <div className="tape">
+      <div className="tape__ticks" aria-hidden="true" />
+      <div className="tape__fill" aria-hidden="true" />
+      <div className="wrap tape__inner">
+        <span className="tape__ref">{reference}</span>
+        <span className="tape__section" aria-live="off" key={current?.title ?? "top"}>
           {current ? (
             <>
               <span className="visually-hidden">{sectionLabel} </span>
-              <span className="ref-strip__no">{current.number}</span> {current.title}
+              {current.number ? <span className="tape__no">{current.number}</span> : null}
+              {current.title}
             </>
           ) : null}
         </span>
