@@ -50,7 +50,7 @@
           "#e8e8e2",
           "#f6f6f2"
         ],
-        "dark": "#121211"
+        "dark": "#1a1a18"
       },
       "paper-fill": {
         "role": "neutral",
@@ -66,7 +66,7 @@
           "#e8e8e2",
           "#f6f6f2"
         ],
-        "dark": "#1d1d1b"
+        "dark": "#242421"
       },
       "ink": {
         "role": "neutral",

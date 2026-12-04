@@ -20,7 +20,10 @@ export default function LangSwitch({ lang, label, text }: LangSwitchProps) {
     <Link href={href} hrefLang={target} lang={target} aria-label={label} className="lang-switch">
       <span aria-hidden="true">{lang.toUpperCase()}</span>
       <span aria-hidden="true" className="lang-switch__sep">/</span>
-      {text}
+      <span className="lang-switch__name">{text}</span>
+      <span aria-hidden="true" className="lang-switch__code">
+        {target.toUpperCase()}
+      </span>
     </Link>
   );
 }

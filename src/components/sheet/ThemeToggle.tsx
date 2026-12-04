@@ -30,10 +30,21 @@ export default function ThemeToggle({ toDark, toLight }: ThemeToggleProps) {
 
   function toggle() {
     const next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    // Choosing what the OS already prefers goes back to following the system.
+    const followsSystem = next === (dark().matches ? "dark" : "light");
+    if (followsSystem) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      if (followsSystem) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
     } catch {}
+    // Each theme-color meta carries a media query. An explicit choice sets both to its paper;
+    // following the system restores each to its own value so the browser chrome tracks the OS.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      const metaDark = meta.getAttribute("media")?.includes("dark");
+      const color = followsSystem ? (metaDark ? "#1a1a18" : "#f6f6f2") : next === "dark" ? "#1a1a18" : "#f6f6f2";
+      meta.setAttribute("content", color);
+    });
   }
 
   return (

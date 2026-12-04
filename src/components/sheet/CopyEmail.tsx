@@ -26,7 +26,7 @@ export default function CopyEmail({ email, labels }: CopyEmailProps) {
         {state === "copied" ? labels.copied : labels.copy}
       </button>
       <span role="status" className="copy-status">
-        {state === "failed" ? labels.copyFailed : ""}
+        {state === "failed" ? labels.copyFailed : state === "copied" ? labels.copied : ""}
       </span>
     </>
   );
