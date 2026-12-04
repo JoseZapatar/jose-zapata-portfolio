@@ -6,6 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 import LangSwitch from "./LangSwitch";
 import RefStrip from "./RefStrip";
+import ThemeToggle from "./ThemeToggle";
 
 type SiteHeaderProps = {
   lang: Locale;
@@ -26,6 +27,7 @@ export default function SiteHeader({ lang, t, reference }: SiteHeaderProps) {
             <Link href={`/${lang}#stack`}>{t.nav.stack}</Link>
             <Link href={`/${lang}#contacto`}>{t.nav.contact}</Link>
             <LangSwitch lang={lang} label={t.nav.switchLabel} text={t.nav.switchTo} />
+            <ThemeToggle toDark={t.nav.themeToDark} toLight={t.nav.themeToLight} />
           </nav>
           <a href={siteConfig.resume[lang]} download className="action site-header__cv">
             {t.nav.cv}

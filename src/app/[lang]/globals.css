@@ -10,12 +10,61 @@
   --hair: #b9b9b1;
   --signal: #ff5a1f;
   --signal-press: #e64a12;
+  --bar: #111111;
+  --bar-text: #f6f6f2;
+  --bar-rule: #4a4a46;
+  --bar-muted: #8f8f88;
+  --ink-reverse-note: #c9c9c1;
+  --on-signal: #111111;
+  color-scheme: light;
 
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --header-h: 7.25rem;
+}
+
+/* Dark palette: explicit choice wins; otherwise the OS preference decides. Keep both blocks identical. */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121211;
+  --paper-fill: #1d1d1b;
+  --ink: #ecebe4;
+  --ink-2: #c4c3bb;
+  --ink-3: #a3a29a;
+  --rule: #ecebe4;
+  --hair: #45453f;
+  --bar: #000000;
+  --bar-text: #ecebe4;
+  --bar-rule: #3a3a36;
+  --bar-muted: #8f8f88;
+  --ink-reverse-note: #3b3b38;
+  --signal: #ff5a1f;
+  --signal-press: #ff7a45;
+  --on-signal: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #121211;
+    --paper-fill: #1d1d1b;
+    --ink: #ecebe4;
+    --ink-2: #c4c3bb;
+    --ink-3: #a3a29a;
+    --rule: #ecebe4;
+    --hair: #45453f;
+    --bar: #000000;
+    --bar-text: #ecebe4;
+    --bar-rule: #3a3a36;
+    --bar-muted: #8f8f88;
+    --ink-reverse-note: #3b3b38;
+    --signal: #ff5a1f;
+    --signal-press: #ff7a45;
+    --on-signal: #111111;
+  }
 }
 
 * {
@@ -125,8 +174,8 @@ li {
 }
 
 .site-header__bar {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--bar);
+  color: var(--bar-text);
 }
 
 .site-header__inner {
@@ -164,18 +213,40 @@ li {
 }
 
 .site-header :focus-visible {
-  outline-color: var(--paper);
+  outline-color: var(--bar-text);
 }
 
 .lang-switch {
   display: inline-flex;
   gap: 0.35rem;
-  border-left: 1px solid #4a4a46;
+  border-left: 1px solid var(--bar-rule);
   padding-left: 1.25rem;
 }
 
 .lang-switch__sep {
-  color: #8f8f88;
+  color: var(--bar-muted);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  background: none;
+  border: 0;
+  color: var(--bar-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--bar-rule);
+}
+
+@media (pointer: coarse) {
+  .theme-toggle {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
 }
 
 .action {
@@ -185,7 +256,7 @@ li {
   min-height: 2.75rem;
   padding: 0.55rem 1.1rem;
   background: var(--signal);
-  color: var(--ink);
+  color: var(--on-signal);
   border: 0;
   font: inherit;
   font-weight: 700;
@@ -513,7 +584,7 @@ li {
 
 .row-link:hover .note,
 .row-link:focus-within .note {
-  color: #c9c9c1;
+  color: var(--ink-reverse-note);
 }
 
 .row-link:focus-within .row-link__target:focus-visible {
@@ -548,6 +619,12 @@ li {
 
 .parts-table td:first-child {
   width: 5rem;
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .parts-table__thumb {
+    display: none;
+  }
 }
 
 .is-current {
@@ -952,7 +1029,7 @@ a.entry__no:hover {
 
   .row-link:hover td[data-label]::before,
   .row-link:focus-within td[data-label]::before {
-    color: #c9c9c1;
+    color: var(--ink-reverse-note);
   }
 
   .parts-table tr {

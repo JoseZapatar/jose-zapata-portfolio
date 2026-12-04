@@ -42,13 +42,13 @@ export function sheetCard({ reference, title, subtitle, rows }: SheetCardProps) 
           <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>{title}</div>
           <div style={{ fontSize: 36, marginTop: 18, color: "#3b3b38" }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", margin: "0 56px 56px", borderTop: "4px solid #111111" }}>
+        <div style={{ display: "flex", flexDirection: "column", margin: "0 56px 56px", borderTop: "6px solid #111111" }}>
           {rows.map(([label, value]) => (
             <div
               key={label}
               style={{ display: "flex", borderBottom: "1px solid #111111", padding: "14px 0", fontSize: 26 }}
             >
-              <span style={{ width: 260, color: "#4a4a46" }}>{label}</span>
+              <span style={{ width: 260, color: "#5a5a55" }}>{label}</span>
               <span>{value}</span>
             </div>
           ))}

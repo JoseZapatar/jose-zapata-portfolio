@@ -17,7 +17,8 @@
           "#ff8a5c",
           "#ffbfa3",
           "#ffe9df"
-        ]
+        ],
+        "dark": "#ff5a1f"
       },
       "signal-press": {
         "role": "primary",
@@ -32,7 +33,8 @@
           "#ff8a5c",
           "#ffbfa3",
           "#ffe9df"
-        ]
+        ],
+        "dark": "#ff7a45"
       },
       "paper": {
         "role": "neutral",
@@ -47,7 +49,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#121211"
       },
       "paper-fill": {
         "role": "neutral",
@@ -62,7 +65,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#1d1d1b"
       },
       "ink": {
         "role": "neutral",
@@ -77,7 +81,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#ecebe4"
       },
       "ink-2": {
         "role": "neutral",
@@ -92,7 +97,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#c4c3bb"
       },
       "ink-3": {
         "role": "neutral",
@@ -107,7 +113,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#a3a29a"
       },
       "rule": {
         "role": "neutral",
@@ -122,7 +129,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#ecebe4"
       },
       "hair": {
         "role": "neutral",
@@ -137,7 +145,8 @@
           "#b9b9b1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#45453f"
       },
       "ink-reverse-note": {
         "role": "neutral",
@@ -152,7 +161,38 @@
           "#c9c9c1",
           "#e8e8e2",
           "#f6f6f2"
-        ]
+        ],
+        "dark": "#3b3b38"
+      },
+      "bar": {
+        "role": "neutral",
+        "displayName": "Header Bar",
+        "canonical": "#111111",
+        "dark": "#000000"
+      },
+      "bar-text": {
+        "role": "neutral",
+        "displayName": "Header Bar Text",
+        "canonical": "#f6f6f2",
+        "dark": "#ecebe4"
+      },
+      "bar-rule": {
+        "role": "neutral",
+        "displayName": "Header Bar Rule",
+        "canonical": "#4a4a46",
+        "dark": "#3a3a36"
+      },
+      "bar-muted": {
+        "role": "neutral",
+        "displayName": "Header Bar Muted",
+        "canonical": "#8f8f88",
+        "dark": "#8f8f88"
+      },
+      "on-signal": {
+        "role": "neutral",
+        "displayName": "Text On Signal",
+        "canonical": "#111111",
+        "dark": "#111111"
       }
     },
     "typographyMeta": {

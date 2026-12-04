@@ -10,8 +10,29 @@ colors:
   rule: "#111111"
   hair: "#b9b9b1"
   ink-reverse-note: "#c9c9c1"
+  bar: "#111111"
+  bar-text: "#f6f6f2"
+  bar-rule: "#4a4a46"
+  bar-muted: "#8f8f88"
   signal: "#ff5a1f"
   signal-press: "#e64a12"
+  on-signal: "#111111"
+colors-dark:
+  paper: "#121211"
+  paper-fill: "#1d1d1b"
+  ink: "#ecebe4"
+  ink-2: "#c4c3bb"
+  ink-3: "#a3a29a"
+  rule: "#ecebe4"
+  hair: "#45453f"
+  ink-reverse-note: "#3b3b38"
+  bar: "#000000"
+  bar-text: "#ecebe4"
+  bar-rule: "#3a3a36"
+  bar-muted: "#8f8f88"
+  signal: "#ff5a1f"
+  signal-press: "#ff7a45"
+  on-signal: "#111111"
 typography:
   display:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
@@ -185,8 +206,8 @@ Density is high and calm. Hierarchy comes from rule weight, type width and numbe
 A paper-and-ink palette with warm grey neutrals and a single signal orange reserved for action.
 
 ### Primary
-- **Signal Orange** (`signal`): the fill of the CV download (header and contact table) and the copy-email button, with ink text on it. Also the 2px focus outline on an ink-inverted row, where an ink ring would disappear. Nothing else.
-- **Signal Press** (`signal-press`): the hover state of signal actions.
+- **Signal Orange** (`signal`): the fill of the CV download (header and contact table), with ink text on it (the `on-signal` token, fixed in both themes). The copy-email button is an ink slab. Also the 2px focus outline on an ink-inverted row, where an ink ring would disappear. Nothing else.
+- **Signal Press** (`signal-press`): the hover state of signal actions (#e64a12 light, #ff7a45 dark).
 
 ### Neutral
 - **Technical Paper** (`paper`): page background, `theme-color`, and the text color on ink surfaces.
@@ -197,6 +218,30 @@ A paper-and-ink palette with warm grey neutrals and a single signal orange reser
 - **Pencil Grey** (`ink-3`): tertiary notes, tags, stacked-record labels, entity keys.
 - **Hairline Grey** (`hair`): 1px row dividers and cell separators. A divider, never text.
 - **Reverse Note Grey** (`ink-reverse-note`): `.note` text and stacked-record labels while a row is inverted to ink.
+- **Header Bar** (`bar`, `bar-text`, `bar-rule`, `bar-muted`): the header bar fill, its text and focus ring, the divider before the language switch, and the `/` separator. Separate from `ink`/`paper` because the bar stays the darkest element on the sheet in both themes instead of flipping with the page.
+
+### Dark theme
+The sheet has a dark printing: same structure, same single orange, paper and ink swapped for a warm near-black page and a warm off-white ink (no pure black text, no pure white). Dark mode follows the OS (`prefers-color-scheme`) by default; the header theme toggle sets an explicit choice that is persisted in `localStorage` and applied by an inline script before first paint, so there is no flash. The tokens are redefined once under `:root[data-theme="dark"]` and mirrored in `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])`.
+
+| Token | Light | Dark |
+|---|---|---|
+| `paper` | #f6f6f2 | #121211 |
+| `paper-fill` | #e8e8e2 | #1d1d1b |
+| `ink` | #111111 | #ecebe4 |
+| `ink-2` | #3b3b38 | #c4c3bb |
+| `ink-3` | #5a5a55 | #a3a29a |
+| `rule` | #111111 | #ecebe4 |
+| `hair` | #b9b9b1 | #45453f |
+| `bar` | #111111 | #000000 |
+| `bar-text` | #f6f6f2 | #ecebe4 |
+| `bar-rule` | #4a4a46 | #3a3a36 |
+| `bar-muted` | #8f8f88 | #8f8f88 |
+| `ink-reverse-note` | #c9c9c1 | #3b3b38 |
+| `signal` | #ff5a1f | #ff5a1f |
+| `signal-press` | #e64a12 | #ff7a45 |
+| `on-signal` | #111111 | #111111 |
+
+Ink inversion still means "swap against the page": in dark, an inverted row, the ink action, a chip on hover and the text selection become a light fill with dark text. Open Graph images, the favicon, the apple icon and the web manifest stay light.
 
 ### Named Rules
 **The Signal Is An Action Rule.** Signal orange marks only the CV and contact actions (plus the focus ring of an inverted row). It never decorates a heading, a number, a link, a border or an illustration. If more than two orange fills are visible in one viewport, one of them is wrong.
@@ -263,8 +308,8 @@ Direction is drawn with the same line: one authored arrow (14px box, 1.5 stroke 
 ### Buttons
 Signal actions are flat orange slabs with ink text: blunt, unmistakable, used sparingly.
 - **Shape:** square corners (0px).
-- **Primary:** Signal Orange fill, ink text, weight 700, 0.55rem × 1.1rem padding, minimum height 2.75rem.
-- **Small:** 0.35rem × 0.85rem padding, 2.25rem minimum height, 0.9375rem text; used inside the contact table (copy email, download CV).
+- **Primary:** Signal Orange fill, `on-signal` text, weight 700, 0.55rem × 1.1rem padding, minimum height 2.75rem.
+- **Small:** 0.35rem × 0.85rem padding, 2.25rem minimum height, 0.9375rem text; used inside the contact table (copy email as an ink slab, download CV in orange).
 - **Hover / Focus:** background shifts to Signal Press over 160ms ease-out; focus is the global 2px ink outline at 3px offset (paper-colored inside the ink header).
 - **Ink:** the same slab in Ink with paper text, hovering to Graphite. It is the primary action wherever the action is not the CV or contact (the 404's "back to the sheet").
 - **Secondary:** there is no secondary button. Non-signal navigation is a plain text link underlined on hover.
@@ -281,11 +326,12 @@ Signal actions are flat orange slabs with ink text: blunt, unmistakable, used sp
 There are no cards. Content lives in table rows, feature cells divided by hairlines, and entries divided by hairlines. The only framed object is an image (1px ink border, grey fill behind).
 
 ### Navigation
-- **Header bar:** ink background, paper text, minimum height 3.5rem. Name at 700 / 112% width left; nav links (0.9375rem) right, underlined on hover; ES/EN switch after a vertical divider; the orange CV action last.
-- **Mobile:** below 720px the nav wraps to a full-width second row; the CV action and language switch stay on the first row.
+- **Header bar:** `bar` background, `bar-text` text, minimum height 3.5rem. Name at 700 / 112% width left; nav links (0.9375rem) right, underlined on hover; ES/EN switch after a vertical divider, then the theme toggle; the orange CV action last.
+- **Theme toggle:** a plain button (no fill, `bar-text`) right after the language switch, hovering to the `bar-rule` fill, 2.75rem minimum hit area on touch. One authored 14px icon (1.5 stroke, square caps): a moon to go dark, a sun to go light. Its accessible name states the action ("Switch to dark mode") and the icon is neutral until mounted, to avoid a hydration mismatch.
+- **Mobile:** below 720px the nav wraps to a full-width second row; the CV action stays on the first row; the language switch and theme toggle sit together at the right of the second row.
 
 ### Contents (case pages)
-A table of contents printed as a ruled list, not a sidebar or a card: under the title block, a Label-type title in Graphite, then an ordered list auto-filling columns at `minmax(13rem, 1fr)` (0.15rem × 1.5rem gaps), each item the mono section number and the section title, a plain link underlined on hover. The list is closed by a single hairline.
+A table of contents printed as a ruled list, not a sidebar or a card: under the title block, a Label-type title in Graphite, then an ordered list auto-filling columns at `minmax(13rem, 1fr)` (0.15rem × 1.5rem gaps), each item the mono section number and the section title, a plain link underlined on hover. Each item is ruled by its own hairline.
 
 ### Reference Strip (signature)
 The running header of a printed datasheet. Under the ink bar, on the grey fill with a 2px ink rule below and 2.25rem height: the sheet reference in Mono Ref on the left, the current section (mono number plus title) on the right. The section label updates on scroll from `data-section` markers and wipes in from the right with `clip-path` over 220ms `cubic-bezier(0.16, 1, 0.3, 1)`, only when motion is allowed.
