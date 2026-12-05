@@ -28,7 +28,7 @@ type MissionSelectorProps = {
   ruleLabel: string;
 };
 
-const spring = { type: "spring", stiffness: 260, damping: 30 } as const;
+const spring = { type: "spring", stiffness: 220, damping: 18 } as const;
 
 // The first mission is the default and the only one that needs no JavaScript to show.
 export default function MissionSelector({ missions, groupLabel, ruleLabel }: MissionSelectorProps) {
@@ -65,7 +65,7 @@ export default function MissionSelector({ missions, groupLabel, ruleLabel }: Mis
                 className="selector__patch"
                 onClick={() => setActive(index)}
                 initial={false}
-                animate={{ rotateY: front ? 0 : 48, scale: front ? 1 : 0.9, opacity: front ? 1 : 0.9 }}
+                animate={{ rotateY: front ? 0 : 70, scale: front ? 1 : 0.78, opacity: front ? 1 : 0.75 }}
                 whileHover={front ? undefined : { rotateY: 24, opacity: 1 }}
                 transition={transition}
                 style={{ transformPerspective: 640 }}

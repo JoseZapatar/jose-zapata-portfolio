@@ -533,7 +533,7 @@ li {
 
 @media (prefers-reduced-motion: no-preference) {
   .patch--spin .patch__ring-text {
-    animation: ring-spin 40s linear infinite;
+    animation: ring-spin 18s linear infinite;
     transform-origin: 100px 100px;
     transform-box: view-box;
   }
@@ -631,33 +631,33 @@ li {
 
 @media (prefers-reduced-motion: no-preference) {
   .launch__field {
-    animation: field-in 700ms var(--ease-out) backwards;
+    animation: field-in 1100ms var(--ease-out) 200ms backwards;
   }
 
   .word {
-    animation: word-rise 760ms var(--ease-out) backwards;
+    animation: word-rise 1000ms var(--ease-out) backwards;
   }
 
   .word:nth-child(1) {
-    animation-delay: 320ms;
+    animation-delay: 600ms;
   }
 
   .word:nth-child(2) {
-    animation-delay: 400ms;
+    animation-delay: 720ms;
   }
 
   .rise {
-    animation: rise 640ms var(--ease-out) backwards;
-    animation-delay: var(--d, 0ms);
+    animation: rise 800ms var(--ease-out) backwards;
+    animation-delay: calc(var(--d, 0ms) + 600ms);
   }
 
   .selector__slot {
-    animation: patch-arc 1000ms var(--spring) backwards;
-    animation-delay: calc(900ms + var(--i) * 90ms);
+    animation: patch-arc 1400ms var(--spring) backwards;
+    animation-delay: calc(1300ms + var(--i) * 140ms);
   }
 
   .selector__stage {
-    animation: rise 800ms var(--ease-out) 1000ms backwards;
+    animation: rise 900ms var(--ease-out) 1600ms backwards;
   }
 }
 
@@ -669,7 +669,7 @@ li {
 
 @keyframes word-rise {
   from {
-    transform: translateY(0.4em);
+    transform: translateY(1em);
     clip-path: inset(100% -10% -10% -10%);
   }
 
@@ -682,14 +682,14 @@ li {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(36px);
   }
 }
 
 @keyframes patch-arc {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.4) rotate(-30deg);
+    transform: translateY(120px) scale(0.2) rotate(-120deg);
   }
 }
 
@@ -1057,7 +1057,7 @@ li {
     .spread__shot {
       animation: shot-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 0% cover 40%;
     }
 
     .spread--flip .spread__shot {
@@ -1069,33 +1069,52 @@ li {
       animation-timeline: view();
       animation-range: entry 30% entry 90%;
     }
+
+    .objective,
+    .inventory__row,
+    .band__inner {
+      animation: row-rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
   }
 }
 
 @keyframes shot-reveal {
   from {
     clip-path: inset(0 100% 0 0);
+    transform: scale(1.08);
   }
 
   to {
     clip-path: inset(0 0 0 0);
+    transform: scale(1);
   }
 }
 
 @keyframes shot-reveal-flip {
   from {
     clip-path: inset(0 0 0 100%);
+    transform: scale(1.08);
   }
 
   to {
     clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes row-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
   }
 }
 
 @keyframes patch-spring {
   from {
     opacity: 0;
-    transform: scale(0.3) rotate(-50deg);
+    transform: scale(0.2) rotate(-180deg);
   }
 
   to {
@@ -1430,7 +1449,7 @@ li {
   }
 
   .hero-shot__frame {
-    animation: hero-reveal 900ms var(--ease-out) 250ms backwards;
+    animation: hero-reveal 1100ms var(--ease-out) 250ms backwards;
   }
 
   /* Arriving through a view transition, the patch morph is the entrance */
@@ -1952,7 +1971,7 @@ li {
     .gallery .figure a {
       animation: shot-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% cover 40%;
     }
   }
 }
